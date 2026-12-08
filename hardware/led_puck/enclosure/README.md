@@ -1,0 +1,96 @@
+# Kairo Puck Enclosure — First Pass
+
+Two-part, clamp-closed enclosure for the 164 mm two-board puck
+(`../README.md`). This is a concept model for fit and form, not a
+print-ready part. It is built from the actual controller and LED board
+GLBs, so the board outlines, connector positions and component heights
+come from the KiCad exports.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `enclosure.py` | Parametric Blender build script (source of truth for the first pass) |
+| `puck_enclosure.stl` | The two printed parts: base cup + top cup/ears/lip, 180 × 180 × 30 mm |
+| `puck_enclosure.blend` | Working Blender scene with the boards, LEDs and fasteners |
+| `puck_enclosure_assembled.png` | 3/4 assembled view |
+| `puck_enclosure_top.png` | 3/4 top view through the open top |
+| `puck_enclosure_rear.png` | Rear 3/4 view (cable-gate side) |
+
+## Concept
+
+A deep base cup holds the controller board. A lid-like top cup holds the
+LED board down and clamps to the base with four M3 screws. The top is open
+so the LED board and lenses can emit; the top cup is a ring with a
+perimeter lip, not a solid cover.
+
+```
+z = -8.5   base bottom plate
+z = -6.5   base cavity starts / controller standoffs end
+z =  0.0   controller board bottom
+z =  1.6   controller board top
+z = 12.1   tallest controller component (XIAO)
+z = 14.0   LED board bottom / base tabs / top cup lip starts
+z = 15.5   LED board top / top cup bottom
+z = 21.5   top cup top
+```
+
+- **Base:** 180 mm OD, 7.8 mm wall, 22.5 mm tall, 2 mm bottom plate.
+  Controller board sits on four 3.5 mm standoffs at (±53, ±53). Six
+  13 × 12 mm tabs at r = 76 mm, 60° apart, support the LED board at
+  z = 13–14 mm. Two 12 × 4 mm cable gates on the front edge for the two
+  4-pin chain connectors. Central 1/4-20 hole in the bottom plate.
+- **Top cup:** 180 mm OD, 6 mm ring, 81.8 mm ID, 1.5 mm edge lip
+  (81.9–82.5 mm) that overlaps the LED board rim by ~0.1 mm. Four clamp
+  ears (82–90 mm radius, 11–21.5 mm tall) with M3 clearance holes at
+  45/135/225/315°. Four screw-head recesses at the same locations.
+- **Stack:** controller board 0–1.6 mm; LED board 14.0–15.5 mm. The
+  12.4 mm gap between the controller top and LED bottom is the
+  connector/wire bay. The tallest controller component is at 12.1 mm,
+  leaving 1.9 mm clearance to the LED board.
+
+## Fit notes / assumptions
+
+1. **Gap:** the 14 mm LED-board height is a first-pass value. The
+   controller components run to 12.1 mm in the GLB; the old 15 mm
+   standoff guess is not directly measured. If the connector plugs need
+   more length, raise the LED board and the top cup together.
+2. **Cable gates:** placed on the front edge at the J3/J4 location
+   (board y = −66 mm, x = −5.7 / +14.3 mm). The exact connector
+   orientation, plug length and cable exit need checking against the
+   board. The gates are 12 × 4 mm slots; enlarge or relocate them as
+   needed.
+3. **Board rim:** the top lip and ring overlap the 164.0 mm LED board by
+   0.1–0.2 mm. That is a slip-fit starting point; a 3D print may need
+   0.2–0.4 mm clearance. The base cavity is 82.2 mm radius (0.2 mm
+   clearance on the 82.0 mm board).
+4. **Fasteners:** the model shows four M3 screws and head recesses, but
+   the base wall has clearance holes only. Add heat-set inserts or tapped
+   holes for production. Screw length is not verified against the ear +
+   wall stack.
+5. **Service:** the boards are captured by the top cup, not removed by a
+   single screw. If you need to replace a board without separating the
+   puck, add a top screw per board or a latch.
+6. **Light:** the top is open. If the LEDs need a diffuser, retainer or
+   lens cover, that is a third part or a change to the top cup; the
+   current model has none.
+
+## Regenerate
+
+The script needs the two board GLBs (export from KiCad:
+`kicad-cli pcb export glb --include-pads --include-tracks ...`). The
+defaults are `/tmp/ctl.glb` and `/tmp/led.glb`; override with flags:
+
+```bash
+blender --background --factory-startup --python enclosure.py -- \
+  --ctl /path/ctl.glb --led /path/led.glb --out /path/to/out
+```
+
+It rebuilds the scene, renders three views, writes the STL and saves a
+`.blend`. The STL is exported in millimetres (Blender scene is metres).
+
+## Not included
+
+No stand/trivet beyond the 1/4-20 hole, no vent holes, no cable strain
+relief, no diffuser, no knurling/fillets, no print orientation or
+material callouts. Treat the STL as a fit-check artifact.
