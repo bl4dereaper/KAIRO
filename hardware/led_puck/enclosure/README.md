@@ -81,7 +81,10 @@ z = 21.5   top cup top
    lens cover, that is a third part or a change to the top cup; the
    current model has none.
 
-## Mounting
+## Flat mounting (bottom hole)
+
+> **Not for the raked document light.** This bottom hole is a flat-mount
+> interface. For 45° document work, see **Raked light mount** below.
 
 The bottom hole is a **9 mm clearance for a 1/4-20 bolt**, not a tapped
 1/4-20 hole. For a standard light stand or tripod plate with a female
@@ -98,6 +101,19 @@ Add a local boss (e.g. 8–10 mm diameter × 5 mm) or a metal mounting
 plate, then install the insert/plate. A single central stud is fine
 for a static stand; for a tripod, use a plate with a lip/stop or a
 clamp so the puck cannot rotate.
+
+## Raked light mount (45° document use)
+
+The bottom hole is not the right interface for the raked document
+lighting. That use needs the puck face normal at ~45° to the document
+plane, long axis vertical, with the pucks left/right of the document
+and aimed at the far edge. The attachment should grip the puck at the
+rim, not the bottom center: a split rim clamp or C-clamp around the
+180 mm base wall, below the top-cup ears and clear of the front cable
+gates, with a tilt arm/stand. The wall is a plain cylinder, so a flat
+pad/rail (or a clamp with a soft liner) is needed for a positive grip.
+This is a bracket/rig interface and is not modeled yet. The bottom hole
+can stay as a foot/spare or be removed.
 
 ## Regenerate
 
