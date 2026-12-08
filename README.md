@@ -1,6 +1,6 @@
 # Kairo
 
-**Repository:** https://github.com/bl4dereaper/Kairo
+**Repository:** https://github.com/bl4dereaper/KAIRO
 
 **Kairo** — a low-cost, end-to-end multispectral imaging system for
 historical artifacts, by **Shrieve Industries**.
