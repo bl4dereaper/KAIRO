@@ -16,6 +16,7 @@ come from the KiCad exports.
 | `puck_enclosure_assembled.png` | 3/4 assembled view |
 | `puck_enclosure_top.png` | 3/4 top view through the open top |
 | `puck_enclosure_rear.png` | Rear 3/4 view (cable-gate side) |
+| `puck_enclosure_bottom.png` | Underside: flat 2 mm plate, central 1/4-20 hole |
 
 ## Concept
 
@@ -40,6 +41,10 @@ z = 21.5   top cup top
   13 × 12 mm tabs at r = 76 mm, 60° apart, support the LED board at
   z = 13–14 mm. Two 12 × 4 mm cable gates on the front edge for the two
   4-pin chain connectors. Central 1/4-20 hole in the bottom plate.
+- **Bottom:** flat 2 mm plate, 180 mm across, one centered 1/4-20
+  through-hole (~9 mm). No feet, vents or cable glands; it sits flat.
+  The controller standoffs and back-side components are inside the cup,
+  with 0.4 mm clearance under the J1/J2 connectors.
 - **Top cup:** 180 mm OD, 6 mm ring, 81.8 mm ID, 1.5 mm edge lip
   (81.9–82.5 mm) that overlaps the LED board rim by ~0.1 mm. Four clamp
   ears (82–90 mm radius, 11–21.5 mm tall) with M3 clearance holes at
