@@ -16,3 +16,10 @@ dist/
 
 # macOS
 .DS_Store
+
+# KiCad local state / generated reports
+.history/
+*.kicad_prl
+*.erc
+*.rpt
+*.log

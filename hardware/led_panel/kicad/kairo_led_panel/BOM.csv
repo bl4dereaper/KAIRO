@@ -1,0 +1,21 @@
+Ref,Qty,Value,Footprint,"MPN / Description","Unit USD (approx)"
+J1,1,"USB-C 16P","GCT USB4105-xx-A","USB Type-C receptacle, 16P, SMD, 20W",0.65
+D1,1,USBLC6-2SC6,SOT-23-6,"2-port USB data line ESD",0.45
+U1,1,CP2102N-A02-GQFN24,Kairo:CP2102N-QFN24,"Silicon Labs USB-UART bridge (CP210x port string)",2.50
+U2,1,ESP32-WROOM-32E,RF_Module:ESP32-WROOM-32E,"ESP32 module, 4 MB flash",6.00
+U3,1,AP2112-3.3,SOT-23-5,"3.3 V LDO, 600 mA",0.35
+SW1,1,BENCH,B3S-1000,"Tact switch 6x6 (bench sweep)",0.15
+SW2,1,BOOT,B3S-1000,"Tact switch 6x6 (boot)",0.15
+R20-R37,18,"5.6/6.2/6.8/8.2/9.1/10 ohm 2W",R_2010,"Set resistors, 2010 2W (per-band values in design doc)",1.20
+R38-R55,18,"100 ohm",R_0805,"Gate resistors",0.20
+R56-R73,18,"100k ohm",R_0805,"Gate pull-downs",0.20
+R1-R2,2,"5.1k ohm",R_0805,"USB-C CC pulldowns",0.05
+R3-R8,6,1k/10k,R_0805,"Auto-reset network",0.10
+D2-D19,18,"LED 3535 1W",Kairo:LED_SMD_3535,"18 wavelengths 365-940 nm (sourcing table in design doc)",25.00
+Q1-Q18,18,IRLML6344,SOT-23,"Logic-level N-MOSFET","0.45 each"
+C1-C5,C7-C8,8,10uF/100n,C_0805/C_0603,"VBUS/3V3 bulk + bypass caps",0.40
+C6,1,100n,C_0603,"CP2102N RSTB decoupling",0.05
+C9,1,100n,C_0603,"CP2102N VDD decoupling",0.05
+C10-C27,18,100n,C_0603,"Drain caps",0.20
+H1-H4,4,M3.5,MountingHole,"Mounting holes",0
+,,,,"TOTAL (components, ex-PCB)",~40

@@ -1,0 +1,82 @@
+{
+ "365": {
+  "group": "A",
+  "port": "B",
+  "bit": 7
+ },
+ "385": {
+  "group": "B",
+  "port": "A",
+  "bit": 7
+ },
+ "395": {
+  "group": "A",
+  "port": "B",
+  "bit": 6
+ },
+ "420": {
+  "group": "B",
+  "port": "A",
+  "bit": 6
+ },
+ "450": {
+  "group": "A",
+  "port": "B",
+  "bit": 5
+ },
+ "470": {
+  "group": "B",
+  "port": "A",
+  "bit": 5
+ },
+ "500": {
+  "group": "A",
+  "port": "B",
+  "bit": 4
+ },
+ "530": {
+  "group": "B",
+  "port": "A",
+  "bit": 4
+ },
+ "560": {
+  "group": "A",
+  "port": "B",
+  "bit": 2
+ },
+ "590": {
+  "group": "B",
+  "port": "A",
+  "bit": 3
+ },
+ "615": {
+  "group": "A",
+  "port": "B",
+  "bit": 3
+ },
+ "630": {
+  "group": "B",
+  "port": "A",
+  "bit": 1
+ },
+ "660": {
+  "group": "A",
+  "port": "B",
+  "bit": 1
+ },
+ "730": {
+  "group": "B",
+  "port": "A",
+  "bit": 2
+ },
+ "850": {
+  "group": "B",
+  "port": "A",
+  "bit": 0
+ },
+ "940": {
+  "group": "A",
+  "port": "B",
+  "bit": 0
+ }
+}

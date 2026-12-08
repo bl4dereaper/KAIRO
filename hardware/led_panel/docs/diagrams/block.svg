@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 380" font-family="ui-sans-serif, system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif">
+  <rect width="980" height="380" fill="#ffffff"/>
+  <text x="490" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#111827">Kairo LED Panel — system block diagram</text>
+  <text x="490" y="50" text-anchor="middle" font-size="11" fill="#6b7280">Shrieve Industries · drop-in for the MISHA panel · one USB-C port (data + 5 V)</text>
+
+  <!-- USB-C -->
+  <rect x="40" y="150" width="130" height="70" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="105" y="178" text-anchor="middle" font-size="13" font-weight="600" fill="#1e3a8a">USB-C port</text>
+  <text x="105" y="196" text-anchor="middle" font-size="10" fill="#1e3a8a">VBUS 5 V · D+/D−</text>
+  <text x="105" y="210" text-anchor="middle" font-size="9" fill="#64748b">CC1/CC2: 5.1 kΩ → GND</text>
+
+  <!-- CP2102N -->
+  <rect x="240" y="140" width="150" height="90" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="315" y="168" text-anchor="middle" font-size="13" font-weight="600" fill="#1e3a8a">CP2102N</text>
+  <text x="315" y="186" text-anchor="middle" font-size="10" fill="#1e3a8a">USB-to-UART bridge</text>
+  <text x="315" y="202" text-anchor="middle" font-size="9" fill="#64748b">appears as "Silicon Labs</text>
+  <text x="315" y="214" text-anchor="middle" font-size="9" fill="#64748b">CP210x USB to UART Bridge"</text>
+
+  <!-- ESP32 -->
+  <rect x="470" y="110" width="180" height="150" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="560" y="136" text-anchor="middle" font-size="13" font-weight="600" fill="#14532d">ESP32-WROOM-32E</text>
+  <text x="560" y="154" text-anchor="middle" font-size="10" fill="#14532d">kairo_led_panel firmware</text>
+  <text x="560" y="178" text-anchor="middle" font-size="9.5" fill="#166534">parse "NNN,II\n" → 1 channel ON</text>
+  <text x="560" y="192" text-anchor="middle" font-size="9.5" fill="#166534">16× LEDC + 2× RMT PWM (20 kHz)</text>
+  <text x="560" y="206" text-anchor="middle" font-size="9.5" fill="#166534">replies "OK" / "ERR"</text>
+  <text x="560" y="228" text-anchor="middle" font-size="9.5" fill="#166534">bench button: 18-band flash sweep</text>
+
+  <!-- LED bank -->
+  <rect x="750" y="90" width="190" height="190" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="845" y="115" text-anchor="middle" font-size="13" font-weight="600" fill="#7c2d12">18 × LED channels</text>
+  <g>
+    <circle cx="768" cy="140" r="6" fill="#8e7dff"/><circle cx="784" cy="140" r="6" fill="#5a4bff"/>
+    <circle cx="800" cy="140" r="6" fill="#2b6bff"/><circle cx="816" cy="140" r="6" fill="#00c3ff"/>
+    <circle cx="832" cy="140" r="6" fill="#00e676"/><circle cx="848" cy="140" r="6" fill="#76ff03"/>
+    <circle cx="864" cy="140" r="6" fill="#ffd60a"/><circle cx="880" cy="140" r="6" fill="#ff6b3b"/>
+    <circle cx="896" cy="140" r="6" fill="#ff3b30"/>
+    <circle cx="768" cy="165" r="6" fill="#c22a20"/><circle cx="784" cy="165" r="6" fill="#8e1a13"/>
+    <circle cx="800" cy="165" r="6" fill="#5a100c"/><circle cx="816" cy="165" r="6" fill="#a3a3a3"/>
+    <circle cx="832" cy="165" r="6" fill="#a3a3a3"/><circle cx="848" cy="165" r="6" fill="#a3a3a3"/>
+    <circle cx="864" cy="165" r="6" fill="#a3a3a3"/><circle cx="880" cy="165" r="6" fill="#a3a3a3"/>
+    <circle cx="896" cy="165" r="6" fill="#a3a3a3"/>
+  </g>
+  <text x="845" y="195" text-anchor="middle" font-size="9" fill="#7c2d12">1 W 3535 SMD · 365–940 nm</text>
+  <text x="845" y="209" text-anchor="middle" font-size="9" fill="#7c2d12">10 mm pitch, 2 × 9 grid</text>
+  <text x="845" y="223" text-anchor="middle" font-size="9" fill="#7c2d12">R_set + IRLML6344 per channel</text>
+  <text x="845" y="248" text-anchor="middle" font-size="9" fill="#a8a29e">light-emitting face (PCB front,</text>
+  <text x="845" y="261" text-anchor="middle" font-size="9" fill="#a8a29e">Al back-plate heatsink)</text>
+
+  <!-- links: USB-C <-> CP2102N -->
+  <line x1="170" y1="170" x2="240" y2="170" stroke="#2563eb" stroke-width="2"/>
+  <line x1="170" y1="200" x2="240" y2="200" stroke="#2563eb" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="205" y="163" text-anchor="middle" font-size="9" fill="#2563eb">D+/D−</text>
+  <text x="205" y="216" text-anchor="middle" font-size="9" fill="#2563eb">5 V</text>
+
+  <!-- links: CP2102N <-> ESP32 -->
+  <line x1="390" y1="165" x2="470" y2="165" stroke="#16a34a" stroke-width="2"/>
+  <line x1="470" y1="195" x2="390" y2="195" stroke="#16a34a" stroke-width="2"/>
+  <line x1="390" y1="225" x2="470" y2="225" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <text x="430" y="158" text-anchor="middle" font-size="8.5" fill="#16a34a">TXD → GPIO16</text>
+  <text x="430" y="188" text-anchor="middle" font-size="8.5" fill="#16a34a">GPIO17 → RXD</text>
+  <text x="430" y="240" text-anchor="middle" font-size="8.5" fill="#64748b">DTR/RTS → reset</text>
+  <text x="430" y="252" text-anchor="middle" font-size="8.5" fill="#64748b">auto-reset (no buttons)</text>
+  <text x="430" y="146" text-anchor="middle" font-size="8.5" font-weight="600" fill="#16a34a">9600 baud</text>
+
+  <!-- links: ESP32 <-> LED bank -->
+  <line x1="650" y1="150" x2="750" y2="150" stroke="#ea580c" stroke-width="2"/>
+  <line x1="650" y1="180" x2="750" y2="180" stroke="#ea580c" stroke-width="2"/>
+  <line x1="650" y1="210" x2="750" y2="210" stroke="#ea580c" stroke-width="2"/>
+  <text x="700" y="143" text-anchor="middle" font-size="9" fill="#ea580c">18 × PWM</text>
+
+  <!-- Kairo side -->
+  <rect x="40" y="280" width="130" height="60" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="105" y="305" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Kairo (macOS)</text>
+  <text x="105" y="322" text-anchor="middle" font-size="9" fill="#64748b">led_controller.py @ 9600</text>
+  <path d="M 105 220 L 105 280" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+  <text x="115" y="255" font-size="9" fill="#64748b">"365,100\n" … "0,0\n"</text>
+
+  <!-- footer note -->
+  <text x="490" y="365" text-anchor="middle" font-size="10" fill="#94a3b8">9600 baud · 8N1 · newline-terminated · replies ignored by Kairo (used by tools/panel_test.py)</text>
+</svg>
