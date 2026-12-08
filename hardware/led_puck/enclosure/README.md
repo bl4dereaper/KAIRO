@@ -17,6 +17,7 @@ come from the KiCad exports.
 | `puck_enclosure_top.png` | 3/4 top view through the open top |
 | `puck_enclosure_rear.png` | Rear 3/4 view (cable-gate side) |
 | `puck_enclosure_bottom.png` | Underside: flat 2 mm plate, central 1/4-20 hole |
+| `puck_bracket_45.png` | Concept render: puck on a studio-light yoke, 45° rake |
 
 ## Concept
 
@@ -114,8 +115,15 @@ the usual 1/4-20 or 3/8-16 stud into the stand receiver and a
 friction/knuckle tilt joint set to 45° and locked. The puck is the
 light head; the bracket is the accessory. The wall is a plain cylinder,
 so a flat pad/rail (or a clamp with a soft liner) is needed for a
-positive grip. This is a bracket/rig interface and is not modeled yet.
-The bottom hole can stay as a foot/spare or be removed.
+positive grip. This is a bracket/rig accessory; the enclosure STL is
+unchanged. The bottom hole can stay as a foot/spare or be removed.
+
+![Puck on a standard studio-light yoke, raked 45°](puck_bracket_45.png)
+
+The render is a clay concept, not a print-ready bracket. It shows the rim
+saddle gripping the 180 mm base wall below the top-cup ears, the knuckle/
+tilt joint, and the 1/4-20 stud to the stand; the puck is the light head.
+The bracket is a separate accessory, so the enclosure STL is unchanged.
 
 ## Regenerate
 
@@ -133,6 +141,7 @@ It rebuilds the scene, renders three views, writes the STL and saves a
 
 ## Not included
 
-No stand/trivet beyond the mounting hole, no threads/inserts, no vent holes, no cable strain
-relief, no diffuser, no knurling/fillets, no print orientation or
-material callouts. Treat the STL as a fit-check artifact.
+No stand/trivet beyond the mounting hole, no bracket/yoke model or print
+files, no threads/inserts, no vent holes, no cable strain relief, no
+diffuser, no knurling/fillets, no print orientation or material callouts.
+Treat the STL as a fit-check artifact.
