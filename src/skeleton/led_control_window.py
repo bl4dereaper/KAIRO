@@ -13,9 +13,14 @@ Two board revisions, matching the original MISHA LEDS tool:
   - Board V2: 16 bands (365-940 nm)
 
 The window borrows the LED controller from the main window (LEDController
-when the CP210x panel is connected, LEDMock in test mode), so the serial
+when the panel is connected, LEDMock in test mode), so the serial
 connection is shared with the capture workflow — closing this window never
 disconnects the panel.
+
+Note: the current S3 panel (hardware/led_panel/docs/OFF_THE_SHELF_BUILD.md)
+carries the 16-band V2 list; the V1 board's 490/520 nm bands are accepted
+by this window but ignored by that panel (it replies ERR, which Kairo
+never reads).
 
 Based on the MISHA LEDS panel tool (RIT). Written for the Project Kairo
 release, designed and built by Shrieve Industries.
