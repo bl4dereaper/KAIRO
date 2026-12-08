@@ -40,11 +40,12 @@ z = 21.5   top cup top
   Controller board sits on four 3.5 mm standoffs at (±53, ±53). Six
   13 × 12 mm tabs at r = 76 mm, 60° apart, support the LED board at
   z = 13–14 mm. Two 12 × 4 mm cable gates on the front edge for the two
-  4-pin chain connectors. Central 1/4-20 hole in the bottom plate.
-- **Bottom:** flat 2 mm plate, 180 mm across, one centered 1/4-20
-  through-hole (~9 mm). No feet, vents or cable glands; it sits flat.
-  The controller standoffs and back-side components are inside the cup,
-  with 0.4 mm clearance under the J1/J2 connectors.
+  4-pin chain connectors. Centered 9 mm mounting hole in the bottom plate.
+- **Bottom:** flat 2 mm plate, 180 mm across, one centered 9 mm
+  through-hole for a 1/4-20 stand bolt (clearance, not a thread). No
+  feet, vents or cable glands; it sits flat. The controller standoffs
+  and back-side components are inside the cup, with 0.4 mm clearance
+  under the J1/J2 connectors.
 - **Top cup:** 180 mm OD, 6 mm ring, 81.8 mm ID, 1.5 mm edge lip
   (81.9–82.5 mm) that overlaps the LED board rim by ~0.1 mm. Four clamp
   ears (82–90 mm radius, 11–21.5 mm tall) with M3 clearance holes at
@@ -80,6 +81,24 @@ z = 21.5   top cup top
    lens cover, that is a third part or a change to the top cup; the
    current model has none.
 
+## Mounting
+
+The bottom hole is a **9 mm clearance for a 1/4-20 bolt**, not a tapped
+1/4-20 hole. For a standard light stand or tripod plate with a female
+1/4-20 receiver, use a 1/4-20 bolt through the hole with a washer and
+bolt head retained under the puck; the puck hangs on the bolt. The
+2 mm plate is thin, so use a large washer or a thin metal reinforcement
+plate under the head. For a 3/8-16 stand, use a 3/8-16-to-1/4-20
+adapter or enlarge the hole to ~10 mm; the 9 mm hole is too small for a
+3/8-16 shank (9.525 mm).
+
+If you want a female 1/4-20 thread on the puck (to screw a stud from
+the stand/tripod), the 2 mm plate is too thin for a heat-set insert.
+Add a local boss (e.g. 8–10 mm diameter × 5 mm) or a metal mounting
+plate, then install the insert/plate. A single central stud is fine
+for a static stand; for a tripod, use a plate with a lip/stop or a
+clamp so the puck cannot rotate.
+
 ## Regenerate
 
 The script needs the two board GLBs (export from KiCad:
@@ -96,6 +115,6 @@ It rebuilds the scene, renders three views, writes the STL and saves a
 
 ## Not included
 
-No stand/trivet beyond the 1/4-20 hole, no vent holes, no cable strain
+No stand/trivet beyond the mounting hole, no threads/inserts, no vent holes, no cable strain
 relief, no diffuser, no knurling/fillets, no print orientation or
 material callouts. Treat the STL as a fit-check artifact.
