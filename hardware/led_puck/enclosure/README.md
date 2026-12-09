@@ -19,6 +19,10 @@ come from the KiCad exports.
 | `puck_enclosure_bottom.png` | Underside: flat 2 mm plate, central 1/4-20 hole |
 | `puck_bracket_45.png` | Concept render: puck on a studio-light yoke, 45° rake |
 | `puck_pair_table_45.png` | Concept render: two pucks either side of a document on a table |
+| `bracket.py` | Parametric Blender build of the studio-light bracket (source of truth) |
+| `puck_cradle.stl` | Printed cradle part: 160° saddle + back plate + fork, mm |
+| `puck_bracket.blend` | Working scene: puck + cradle posed at 45° |
+| `puck_bracket_assembly.png` | Assembly render: cradle clamped on the rim, knuckle, stud |
 
 ## Concept
 
@@ -118,6 +122,31 @@ light head; the bracket is the accessory. The wall is a plain cylinder,
 so a flat pad/rail (or a clamp with a soft liner) is needed for a
 positive grip. This is a bracket/rig accessory; the enclosure STL is
 unchanged. The bottom hole can stay as a foot/spare or be removed.
+
+### Bracket model (first pass)
+
+![Puck + cradle bracket assembly at 45°](puck_bracket_assembly.png)
+
+`bracket.py` builds the bracket around the imported puck and poses the
+assembly at 45°. The printed part is the **cradle** (`puck_cradle.stl`,
+mm):
+
+- **Saddle** — a 160° split shell around the 180 mm base wall:
+  inner Ø 179.6 mm (1 mm liner allowance), outer Ø 200 mm, 30 mm tall.
+  It grips the wall below the top-cup ears and clears the front cable
+  gates (opening faces the gates' side).
+- **Back plate + M5 clamp screw** — draws the saddle onto the wall
+  (the wall is a plain cylinder, so use a soft liner or adhesive pad
+  for positive grip).
+- **Fork + tilt knuckle** — two ears carry a Ø38 mm knuckle with a set
+  screw to lock the rake; the stud block beyond it takes a standard
+  1/4-20 stud (Ø12.8 mm × 18 mm) into the stand receiver. For a 3/8-16
+  stand, use a brass adapter or bore the block.
+
+Hardware (knuckle screw, set screw, 1/4-20 stud) is not in the STL.
+This is a first-pass fit-check part, not print-ready: no fillets,
+print orientation, or material callouts, and the clamp grip on a plain
+cylinder is unverified.
 
 ![Puck on a standard studio-light yoke, raked 45°](puck_bracket_45.png)
 
