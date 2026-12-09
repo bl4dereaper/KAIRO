@@ -51,13 +51,16 @@ TILT      = math.radians(45)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 
 # ---------------- helpers ----------------
-def make_mat(name, color, rough=0.5, metal=0.0):
+def make_mat(name, color, rough=0.5, metal=0.0, emit=None, estr=0.0):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     b = m.node_tree.nodes.get("Principled BSDF")
     b.inputs["Base Color"].default_value = (*color, 1.0)
     b.inputs["Roughness"].default_value = rough
     b.inputs["Metallic"].default_value = metal
+    if emit is not None:
+        b.inputs["Emission Color"].default_value = (*emit, 1.0)
+        b.inputs["Emission Strength"].default_value = estr
     return m
 
 mat_print = make_mat("Print_Dark", (0.028, 0.030, 0.034), rough=0.45)
@@ -177,20 +180,159 @@ face.parent = face_root
 print("FACE_POLYS", len(face.data.polygons))
 
 # ================================================================
-# Boards (drop-in stack, for the assembly render only)
+# Boards — the REAL KiCad GLB stack, imported and placed like v1
 # ================================================================
-ctl = cyl(0.082, 0.0016, 0, 0, PLATE_T + 0.0008, name="CtlBoard", mat=mat_pcb)
-ledb = cyl(0.082, LED_T, 0, 0, LED_Z + LED_T / 2, name="LedBoard", mat=mat_pcb)
-for i in range(8):
-    for j in range(4):
-        ang = (i * 2 + 0.5) * math.pi / 8 + j * math.pi / 16
-        r = 0.030 + 0.036 * (j % 2)
-        cyl(0.0035, 0.0025, r * math.cos(ang), r * math.sin(ang),
-            LED_Z + LED_T + 0.001, vertices=16, name=f"LED{i}{j}", mat=mat_led)
+CTL_GLB = "/tmp/ctl.glb"
+LED_GLB = "/tmp/led.glb"
+
+def import_glb(path):
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=path)
+    return [o for o in bpy.data.objects if o.type == 'MESH' and o not in before]
+
+def bbox_of(o):
+    cs = [o.matrix_world @ Vector(c) for c in o.bound_box]
+    return (Vector((min(c.x for c in cs), min(c.y for c in cs), min(c.z for c in cs))),
+            Vector((max(c.x for c in cs), max(c.y for c in cs), max(c.z for c in cs))))
+
+def board_object(objs):
+    best, best_area = None, -1
+    for o in objs:
+        if not o.data.materials:
+            continue
+        mn, mx = bbox_of(o)
+        area = (mx.x - mn.x) * (mx.y - mn.y)
+        if area > best_area:
+            best, best_area = o, area
+    return best
+
+def place_board(objs, target_xy, bottom_z):
+    bo = board_object(objs)
+    mn, mx = bbox_of(bo)
+    delta = Vector((target_xy[0] - (mn.x + mx.x) / 2,
+                    target_xy[1] - (mn.y + mx.y) / 2,
+                    bottom_z - mn.z))
+    for o in objs:
+        mw = o.matrix_world.copy()
+        mw.translation += delta
+        o.matrix_world = mw
+
+def delete_covers(objs):
+    for o in list(objs):
+        if not o.data.materials:
+            continue
+        m = o.data.materials[0]
+        if m is None or not m.use_nodes:
+            continue
+        try:
+            c = m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value
+            white = c[0] > 0.9 and c[1] > 0.9 and c[2] > 0.9
+        except Exception:
+            continue
+        mn, mx = bbox_of(o)
+        if white and (mx.x - mn.x) * (mx.y - mn.y) > 0.004 and (mx.z - mn.z) < 0.0015:
+            objs.remove(o)
+            bpy.data.objects.remove(o, do_unlink=True)
+
+def remap(objs):
+    mats = {
+        (0.42, 0.45, 0.29): mat_pcb,
+        (0.08, 0.2, 0.14): make_mat("Mask", (0.020, 0.150, 0.100), 0.42),
+        (0.7, 0.61, 0.0): mat_metal,
+        (0.71, 0.5, 0.21): mat_metal,
+        (0.5, 0.5, 0.5): make_mat("Gray", (0.22, 0.22, 0.24), 0.45),
+        (0.019, 0.018, 0.018): mat_print,
+        (0.007, 0.008, 0.009): mat_print,
+    }
+    silk = make_mat("Silk", (0.95, 0.93, 0.85), 0.5)
+    n = 0
+    for o in objs:
+        if not o.data.materials:
+            continue
+        m0 = o.data.materials[0]
+        if m0 is None or not m0.use_nodes:
+            continue
+        try:
+            c = tuple(round(v, 3) for v in m0.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value[:3])
+        except Exception:
+            continue
+        new = None
+        for key, mat in mats.items():
+            if all(abs(c[i] - key[i]) < 0.01 for i in range(3)):
+                new = mat
+                break
+        if new is None and c[0] > 0.9 and c[1] > 0.9 and c[2] > 0.9:
+            new = silk
+        if new is not None:
+            o.data.materials[0] = new
+            n += 1
+    print("remapped", n)
+
+def nm_to_rgb(nm):
+    if nm >= 700: return (0.55, 0.0, 0.0)
+    if nm < 380: return (0.4, 0.0, 0.9)
+    if nm < 420:
+        f = (nm - 380) / 40; return (0.5 + 0.5 * f, 0.0, 1.0)
+    if nm < 450:
+        f = (nm - 420) / 30; return (1 - f, 0.0, 1.0)
+    if nm < 480:
+        f = (nm - 450) / 30; return (0.0, f, 1.0)
+    if nm < 510:
+        f = (nm - 480) / 30; return (0.0, 1.0, 1 - f)
+    if nm < 550:
+        f = (nm - 510) / 40; return (f, 1.0, 0.0)
+    if nm < 580:
+        f = (nm - 550) / 30; return (1.0, f, 0.0)
+    if nm < 620:
+        f = (nm - 580) / 40; return (1.0, 1 - f, 0.0)
+    f = (nm - 620) / 80
+    return (1.0, f * 0.75, 0.0)
+
+def add_led_bodies():
+    import json as _json
+    path = "/tmp/leds.json"
+    if not os.path.exists(path):
+        print("no /tmp/leds.json; skipping LED bodies")
+        return
+    leds = _json.load(open(path))
+    body_mat = make_mat("LED_Body", (0.92, 0.90, 0.88), 0.35)
+    lens_mats = {}
+    for L in leds:
+        nm = L["nm"]
+        if nm not in lens_mats:
+            c = nm_to_rgb(nm)
+            lens_mats[nm] = make_mat("LED_%d" % nm, c, 0.15,
+                                     emit=c, estr=2.0 if nm <= 700 else 14.0)
+    z = LED_Z + LED_T
+    for L in leds:
+        x = (L["x"] - 100.0) / 1000.0
+        y = -(L["y"] - 100.0) / 1000.0
+        bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.0028, depth=0.0022,
+                                            location=(x, y, z + 0.0011),
+                                            rotation=(0, math.radians(90), 0))
+        bpy.context.active_object.data.materials.append(body_mat)
+        bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.0021, depth=0.0009,
+                                            location=(x, y, z + 0.0031))
+        bpy.context.active_object.data.materials.append(lens_mats[L["nm"]])
+    print("LED bodies:", len(leds))
+
+import os
+ctl_objs = import_glb(CTL_GLB)
+led_objs = import_glb(LED_GLB)
+print("objects: ctl", len(ctl_objs), "led", len(led_objs))
+delete_covers(ctl_objs)
+delete_covers(led_objs)
+place_board(ctl_objs, (0, 0), PLATE_T)      # controller sits on the plate
+place_board(led_objs, (0, 0), LED_Z)        # LED board at 14 mm
+remap(ctl_objs)
+remap(led_objs)
+add_led_bodies()
+
 boards_root = bpy.data.objects.new("BoardsRoot", None)
 bpy.context.collection.objects.link(boards_root)
 for o in bpy.data.objects:
-    if o.type == 'MESH' and o.name.startswith(("CtlBoard", "LedBoard", "LED")):
+    if o.type == 'MESH' and (o in ctl_objs or o in led_objs
+                             or o.name.startswith("LED_") or o.name.startswith("Cylinder")):
         o.parent = boards_root
 
 # ================================================================
