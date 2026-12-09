@@ -18,6 +18,7 @@ come from the KiCad exports.
 | `puck_enclosure_rear.png` | Rear 3/4 view (cable-gate side) |
 | `puck_enclosure_bottom.png` | Underside: flat 2 mm plate, central 1/4-20 hole |
 | `puck_bracket_45.png` | Concept render: puck on a studio-light yoke, 45° rake |
+| `puck_pair_table_45.png` | Concept render: two pucks either side of a document on a table |
 
 ## Concept
 
@@ -125,6 +126,17 @@ saddle gripping the 180 mm base wall below the top-cup ears, the knuckle/
 tilt joint, and the 1/4-20 stud to the stand; the puck is the light head.
 The bracket is a separate accessory, so the enclosure STL is unchanged.
 
+## Two-puck table rig
+
+![Two Kairo pucks either side of a document on a table](puck_pair_table_45.png)
+
+Concept view for table/document use: a T-shaped stand holds two pucks at
+the ends of its crossbar, angled down/inward toward a document on the
+table. A central camera/sensor sits on the vertical post, and cables run
+down to the base. The pucks are the light heads; the stand/arms are a
+separate rig. This is a concept render, not a print-ready bracket or
+stand model.
+
 ## Regenerate
 
 The script needs the two board GLBs (export from KiCad:
@@ -141,7 +153,7 @@ It rebuilds the scene, renders three views, writes the STL and saves a
 
 ## Not included
 
-No stand/trivet beyond the mounting hole, no bracket/yoke model or print
-files, no threads/inserts, no vent holes, no cable strain relief, no
-diffuser, no knurling/fillets, no print orientation or material callouts.
-Treat the STL as a fit-check artifact.
+No stand/trivet beyond the mounting hole, no bracket/yoke or T-stand/rig
+model or print files, no threads/inserts, no vent holes, no cable strain
+relief, no diffuser, no knurling/fillets, no print orientation or material
+callouts. Treat the STL as a fit-check artifact.
