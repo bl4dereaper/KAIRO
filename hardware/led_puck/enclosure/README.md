@@ -28,6 +28,8 @@ come from the KiCad exports.
 | `puck_faceplate_v2.stl` | Printed part: snap-on faceplate, Ø188 × 8 mm, mm |
 | `puck_enclosure_v2.blend` | v2 working scene: base + faceplate + boards, posed 45° |
 | `puck_v2_all_angles.png` | v2 downward-lit assembly: 8 azimuths + top + document-side views |
+| `puck_v2_assembled_all.png` | v2 face-down assembly (bracket at bottom): 8 azimuths + face + underside |
+| `puck_v2_exploded_all.png` | v2 exploded stack: base → controller → LED board → faceplate |
 
 ## Concept
 
@@ -162,7 +164,7 @@ The bracket is a separate accessory, so the enclosure STL is unchanged.
 
 ## Enclosure v2 — integrated bracket + snap faceplate
 
-![Puck enclosure v2: bracket is part of the base, faceplate snaps on](puck_v2_all_angles.png)
+![Puck enclosure v2: assembled all angles, face down, bracket at bottom](puck_v2_assembled_all.png)
 
 The bracket is now **part of the enclosure**, not a clamp-on accessory.
 `enclosure_v2.py` builds two printed parts:
@@ -171,32 +173,44 @@ The bracket is now **part of the enclosure**, not a clamp-on accessory.
   bracket grown in as one piece: a rear boss (64 mm wide) fused to the
   wall/plate, carrying a Ø18 mm knuckle bore for the metal tilt pin and
   an integral **1/4-20 stud** (Ø12.8 × 18 mm) pointing rearward into the
-  stand receiver. Stack drops in from above: controller board on four
-  standoffs on the 2 mm plate, LED board at 14 mm. The spare 9 mm
-  bottom hole stays as a foot. For a 3/8-16 stand, bore the boss or use
-  a brass adapter.
+  stand receiver. Stack drops in from the face side: controller board
+  at 0 mm on four bosses at (±53, ±53), LED board at 14 mm on six wall
+  tabs at r = 76. The spare 9 mm bottom hole stays as a foot. For a
+  3/8-16 stand, bore the boss or use a brass adapter.
 - **Faceplate** (`puck_faceplate_v2.stl`) — replaces the screw-clamped
   top cup: ring + 81.9–82.5 mm snap lip pressing the LED-board rim,
   plus a skirt (Ø179.6 ID, 0.2 mm pinch on the 180 mm wall OD) that
   sleeves over the base wall top with **four relief slits** at
   45/135/225/315° so it snaps on by hand. No M3 ears, no screws.
 
+**Cable gates** (cut in the +X wall — the board is rotated 90° CCW, so
+its J3/J4/XIAO edge faces +X):
+
+- Two **12 × 8 mm slots** at y = −5.7 / +14.3 mm for the J3/J4 MC-4
+  power + RS-485 daisy-chain connectors (board edge y = −66 mm).
+- One **11 × 4.5 mm USB slot** at y = −22 mm for the XIAO ESP32-S3
+  USB-C (board position −22, −62). Slot height is a guess — check
+  against the XIAO foot- print before printing.
+
 Assembly: boards drop into the base, faceplate presses down over the
 wall until the skirt seats on the wall top — done. Service = pop the
 faceplate off with a spudger at a slit.
 
-The raked pose now shines **down**: the face normal sits 45° below
-horizontal and the beam lands on the document below (verified
-numerically in the scene: face centre (0.015, 0, 0.235), beam hit
-(0.243, 0, 0.007) ≈ document centre). `puck_v2_view_*.png` are the
-individual angles (8 azimuths + top + docside).
+**Pose:** the puck is rendered face-down at 45° (rot-Y 225°) so the
+face normal is (−0.707, 0, −0.707) and the boss/stud sits at the
+BOTTOM (0.707, 0, −0.707) — the light shines down with the bracket
+underneath. Component placement is verified in-script: controller disc
+at z = 0 (r = 82), LED disc at z = 14 (r = 82), gates per the table
+above. `puck_v2_view_*.png` are the individual renders (8 azimuths +
+face-on + underside, plus 5 exploded); the two contact sheets
+(`puck_v2_assembled_all.png`, `puck_v2_exploded_all.png`) collect
+them.
 
 First-pass caveats (same as v1): the 14 mm LED-board height is
 unverified, the 0.2 mm snap pinch needs a print test, the knuckle bore
-expects a Ø17.2 mm metal pin + set screw (not in the STLs), and there
-are no fillets, vents, strain relief, or print-orientation callouts.
-The render's simplified stand post and boards are context only; the
-board stack in the render is placeholders, not the KiCad GLBs.
+expects a Ø17.2 mm metal pin + set screw (not in the STLs), the USB
+slot height is unverified against the XIAO footprint, and there are
+no fillets, vents, strain relief, or print-orientation callouts.
 
 ## Two-puck table rig
 
