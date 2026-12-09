@@ -334,6 +334,9 @@ for o in bpy.data.objects:
     if o.type == 'MESH' and (o in ctl_objs or o in led_objs
                              or o.name.startswith("LED_") or o.name.startswith("Cylinder")):
         o.parent = boards_root
+# rotate AFTER parenting so it actually turns the children (90° CCW about
+# the puck axis, viewed from the front) for even color-group lighting
+boards_root.rotation_euler = Euler((0, 0, math.radians(90)))
 
 # ================================================================
 # Rig pose: raked 45 deg, faceplate ON, camera/stand context
