@@ -114,9 +114,15 @@ for i, (sx, sy) in enumerate(STANDOFFS):
         name=f"Standoff{i}", mat=mat_print)
 
 # ---- integrated bracket: rear boss grown from the wall/plate ----
-# boss block overlaps the wall so it prints as one piece
-boss = box((BASE_R + BOSS_X) / 2, 0, (BOSS_TOP + PLATE_BOT) / 2,
-           BOSS_X - BASE_R, BOSS_W, BOSS_TOP - PLATE_BOT,
+# boss is a thin block OUTSIDE the rear wall (x in [BOSS_X, -BASE_R]),
+# fused to the wall/plate so it prints as one piece. It must NOT
+# cross the puck interior (that would block the LED face).
+BOSS_TOP = 0.0150        # below the faceplate skirt bottom (0.0165)
+boss_x_in = -BASE_R      # boss inner face = wall outer tangent
+boss_cx = (BOSS_X + boss_x_in) / 2
+boss_sx = boss_x_in - BOSS_X
+boss = box(boss_cx, 0, (BOSS_TOP + PLATE_BOT) / 2,
+           boss_sx, BOSS_W, BOSS_TOP - PLATE_BOT,
            name="Boss", mat=mat_print)
 # fuse boss to the base into ONE solid: union with the wall
 boolean(base, boss, op='UNION')
@@ -199,14 +205,15 @@ rig.rotation_euler = Euler((0, TILT, 0))
 rig.location = (0, 0, 0.25)
 bpy.context.view_layer.update()
 
-# stand fragment: receiver + post (context, not printed)
+# stand fragment: receiver + post (context, not printed). Placed on the
+# stud axis (world), clear of the tilted puck body.
 mat_stand = make_mat("Stand", (0.010, 0.010, 0.012), rough=0.38, metal=0.85)
-post = cyl(0.012, 0.30, 0, 0, 0.08, name="StandPost", mat=mat_stand)
-bpy.ops.object.transform_apply(location=True, rotation=False, scale=False)
+post = cyl(0.012, 0.34, -0.099, 0, 0.17, name="StandPost", mat=mat_stand)
 
-# tilt pin through the knuckle bore (metal)
+# tilt pin through the knuckle bore (metal): spans the boss width only,
+# NOT across the LED face
 pin_x = BOSS_X + 0.014
-pin = cyl(0.0086, 0.090, pin_x, 0, 0, rot=(math.pi / 2, 0, 0),
+pin = cyl(0.0086, BOSS_W + 0.008, pin_x, 0, 0, rot=(math.pi / 2, 0, 0),
           name="TiltPin", mat=mat_metal)
 for o in [post, pin]:
     o.hide_render = False
