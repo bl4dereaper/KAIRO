@@ -23,6 +23,11 @@ come from the KiCad exports.
 | `puck_cradle.stl` | Printed cradle part: 160° saddle + back plate + fork, mm |
 | `puck_bracket.blend` | Working scene: puck + cradle posed at 45° |
 | `puck_bracket_assembly.png` | Assembly render: cradle clamped on the rim, knuckle, stud |
+| `enclosure_v2.py` | Parametric v2 build: integrated bracket base + snap faceplate (source of truth for v2) |
+| `puck_base_v2.stl` | Printed part: base cup with integrated rear bracket, Ø180 + boss/stud to 144 mm, mm |
+| `puck_faceplate_v2.stl` | Printed part: snap-on faceplate, Ø188 × 8 mm, mm |
+| `puck_enclosure_v2.blend` | v2 working scene: base + faceplate + boards, posed 45° |
+| `puck_enclosure_v2.png` | v2 assembly render: bracket is part of the enclosure |
 
 ## Concept
 
@@ -154,6 +159,38 @@ The render is a clay concept, not a print-ready bracket. It shows the rim
 saddle gripping the 180 mm base wall below the top-cup ears, the knuckle/
 tilt joint, and the 1/4-20 stud to the stand; the puck is the light head.
 The bracket is a separate accessory, so the enclosure STL is unchanged.
+
+## Enclosure v2 — integrated bracket + snap faceplate
+
+![Puck enclosure v2: bracket is part of the base, faceplate snaps on](puck_enclosure_v2.png)
+
+The bracket is now **part of the enclosure**, not a clamp-on accessory.
+`enclosure_v2.py` builds two printed parts:
+
+- **Base** (`puck_base_v2.stl`) — the base cup with the studio-light
+  bracket grown in as one piece: a rear boss (64 mm wide) fused to the
+  wall/plate, carrying a Ø18 mm knuckle bore for the metal tilt pin and
+  an integral **1/4-20 stud** (Ø12.8 × 18 mm) pointing rearward into the
+  stand receiver. Stack drops in from above: controller board on four
+  standoffs on the 2 mm plate, LED board at 14 mm. The spare 9 mm
+  bottom hole stays as a foot. For a 3/8-16 stand, bore the boss or use
+  a brass adapter.
+- **Faceplate** (`puck_faceplate_v2.stl`) — replaces the screw-clamped
+  top cup: ring + 81.9–82.5 mm snap lip pressing the LED-board rim,
+  plus a skirt (Ø179.6 ID, 0.2 mm pinch on the 180 mm wall OD) that
+  sleeves over the base wall top with **four relief slits** at
+  45/135/225/315° so it snaps on by hand. No M3 ears, no screws.
+
+Assembly: boards drop into the base, faceplate presses down over the
+wall until the skirt seats on the wall top — done. Service = pop the
+faceplate off with a spudger at a slit.
+
+First-pass caveats (same as v1): the 14 mm LED-board height is
+unverified, the 0.2 mm snap pinch needs a print test, the knuckle bore
+expects a Ø17.2 mm metal pin + set screw (not in the STLs), and there
+are no fillets, vents, strain relief, or print-orientation callouts.
+The render's simplified stand post and boards are context only; the
+board stack in the render is placeholders, not the KiCad GLBs.
 
 ## Two-puck table rig
 
