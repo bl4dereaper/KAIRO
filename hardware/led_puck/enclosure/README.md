@@ -30,6 +30,8 @@ come from the KiCad exports.
 | `puck_v2_all_angles.png` | v2 downward-lit assembly: 8 azimuths + top + document-side views |
 | `puck_v2_assembled_all.png` | v2 face-down assembly (bracket at bottom): 8 azimuths + face + underside |
 | `puck_v2_exploded_all.png` | v2 exploded stack: base → controller → LED board → faceplate |
+| `puck_v2_assembly_anim.mp4` | v2 assembly animation (4.6 s, 24 fps): base → controller → LED → faceplate snap |
+| `anim_assembly.py` | Animation build: keyframed drops + camera sweep on the saved blend |
 
 ## Concept
 
