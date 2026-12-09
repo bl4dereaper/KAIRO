@@ -27,7 +27,7 @@ come from the KiCad exports.
 | `puck_base_v2.stl` | Printed part: base cup with integrated rear bracket, Ø180 + boss/stud to 144 mm, mm |
 | `puck_faceplate_v2.stl` | Printed part: snap-on faceplate, Ø188 × 8 mm, mm |
 | `puck_enclosure_v2.blend` | v2 working scene: base + faceplate + boards, posed 45° |
-| `puck_enclosure_v2.png` | v2 assembly render: bracket is part of the enclosure |
+| `puck_v2_all_angles.png` | v2 downward-lit assembly: 8 azimuths + top + document-side views |
 
 ## Concept
 
@@ -162,7 +162,7 @@ The bracket is a separate accessory, so the enclosure STL is unchanged.
 
 ## Enclosure v2 — integrated bracket + snap faceplate
 
-![Puck enclosure v2: bracket is part of the base, faceplate snaps on](puck_enclosure_v2.png)
+![Puck enclosure v2: bracket is part of the base, faceplate snaps on](puck_v2_all_angles.png)
 
 The bracket is now **part of the enclosure**, not a clamp-on accessory.
 `enclosure_v2.py` builds two printed parts:
@@ -184,6 +184,12 @@ The bracket is now **part of the enclosure**, not a clamp-on accessory.
 Assembly: boards drop into the base, faceplate presses down over the
 wall until the skirt seats on the wall top — done. Service = pop the
 faceplate off with a spudger at a slit.
+
+The raked pose now shines **down**: the face normal sits 45° below
+horizontal and the beam lands on the document below (verified
+numerically in the scene: face centre (0.015, 0, 0.235), beam hit
+(0.243, 0, 0.007) ≈ document centre). `puck_v2_view_*.png` are the
+individual angles (8 azimuths + top + docside).
 
 First-pass caveats (same as v1): the 14 mm LED-board height is
 unverified, the 0.2 mm snap pinch needs a print test, the knuckle bore

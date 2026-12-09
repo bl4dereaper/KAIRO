@@ -346,14 +346,28 @@ bpy.context.collection.objects.link(rig)
 base_root.parent = rig
 face_root.parent = rig
 boards_root.parent = rig
-rig.rotation_euler = Euler((0, TILT, 0))
+rig.rotation_euler = Euler((0, math.radians(135), 0))
+# ^ face normal was +Z; rot-Y 135° -> (sin135, 0, cos135) = (+0.71, 0, −0.71):
+#   the LED face now points DOWN, 45° below horizontal, at the document.
 rig.location = (0, 0, 0.25)
 bpy.context.view_layer.update()
 
 # stand fragment: receiver + post (context, not printed). Placed on the
 # stud axis (world), clear of the tilted puck body.
 mat_stand = make_mat("Stand", (0.010, 0.010, 0.012), rough=0.38, metal=0.85)
-post = cyl(0.012, 0.34, -0.099, 0, 0.17, name="StandPost", mat=mat_stand)
+# stud tip lands near world (0.10, 0, 0.35) after the 135° flip;
+# rise the stand post to meet it (context only)
+post = cyl(0.012, 0.42, 0.10, 0, 0.14, name="StandPost", mat=mat_stand)
+
+# document under the beam: face centre (0.015, 0, 0.235), dir (0.71, 0, -0.71)
+# -> beam reaches z~0 at x~0.24
+mat_doc2 = make_mat("Paper2", (0.72, 0.72, 0.69), rough=0.82)
+mat_ink2 = make_mat("Ink2", (0.08, 0.08, 0.09), rough=0.8)
+mat_tbl = make_mat("Table2", (0.008, 0.008, 0.006), rough=0.6)
+doc_p = box(0.26, 0, 0.004, 0.24, 0.32, 0.006, name="Document2", mat=mat_doc2)
+for i, y in enumerate((-0.10, -0.03, 0.04, 0.11)):
+    box(0.26, y, 0.008, 0.16, 0.004, 0.0025, name=f"DocLine{i}", mat=mat_ink2)
+table = box(0.30, 0, -0.031, 1.6, 1.2, 0.06, name="Table2", mat=mat_tbl)
 
 # tilt pin through the knuckle bore (metal): spans the boss width only,
 # NOT across the LED face
@@ -408,9 +422,28 @@ scene.render.resolution_x = 1600
 scene.render.resolution_y = 1000
 scene.render.resolution_percentage = 100
 scene.render.image_settings.file_format = 'PNG'
-scene.render.filepath = f"{OUT_DIR}/puck_enclosure_v2.png"
-bpy.ops.render.render(write_still=True)
-print("RENDER v2")
+
+RIG_C = Vector((0, 0, 0.25))     # rig centre (world)
+DOC_C = Vector((0.26, 0, 0.02)) # document centre (world)
+AIM = (RIG_C + DOC_C) / 2       # frame the beam, not just the head
+
+views = []
+# 8 azimuths around the beam axis at ~20° elevation
+for k in range(8):
+    a = math.radians(k * 45)
+    views.append((f"az{k*45:03d}", RIG_C + Vector((0.75*math.cos(a), 0.75*math.sin(a), 0.30))))
+# top view (straight down) — shows the LED face filling the frame
+views.append(("top", RIG_C + Vector((0.01, 0, 1.1))))
+# low document-side view — sees the face AND the lit document
+views.append(("docside", DOC_C + Vector((0.85, 0, 0.28))))
+
+for name, loc in views:
+    cam.location = loc
+    cam.rotation_euler = (AIM - loc).to_track_quat('-Z', 'Y').to_euler()
+    scene.render.filepath = f"{OUT_DIR}/puck_v2_view_{name}.png"
+    bpy.ops.render.render(write_still=True)
+    print("VIEW", name)
+print("RENDER v2 all angles")
 
 bpy.ops.wm.save_as_mainfile(filepath=f"{OUT_DIR}/puck_enclosure_v2.blend")
 
