@@ -35,6 +35,7 @@ come from the KiCad exports.
 | `puck_v2_assembly.html` | Interactive three.js viewer: drag to orbit 360°, scroll to zoom, slider to scrub the assembly (0 = base, 100% = assembled), pose toggle for the 45° mount |
 | `puck_v2_stl_view.html` | Interactive STL check of the two printed parts (base / faceplate / both), mm scale |
 | `puck_v2_board_stack.html` | Interactive board-stack viewer: how the two PCBs connect — standoffs, screws, J1/J2 ribbon harnesses through the LED board's cable slots, explode slider |
+| `puck_v2_pcb_unit.html` | Photoreal bare-PCB unit: both boards assembled with each other (standoffs, M3 screws, J1/J2 harnesses through the slots) and every PCB part, no enclosure, studio lighting |
 
 ## Concept
 
