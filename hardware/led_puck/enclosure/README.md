@@ -81,11 +81,11 @@ z = 21.5   top cup top
    standoff guess is not directly measured. If the connector plugs need
    more length, raise the LED board and the top cup together.
 2. **Cable gates:** placed on the front edge at the J3/J4 location
-   (board y = −66 mm, x = −5.7 / +14.3 mm). The exact connector
+   (board y = −79 mm rim, x = −5.7 / +14.3 mm; J5 NTC at x = −72, y = +34). The exact connector
    orientation, plug length and cable exit need checking against the
    board. The gates are 12 × 4 mm slots; enlarge or relocate them as
    needed.
-3. **Board rim:** the top lip and ring overlap the 164.0 mm LED board by
+3. **Board rim:** the top lip and ring overlap the 156.0 mm (r78) LED board by
    0.1–0.2 mm. That is a slip-fit starting point; a 3D print may need
    0.2–0.4 mm clearance. The base cavity is 82.2 mm radius (0.2 mm
    clearance on the 82.0 mm board).
