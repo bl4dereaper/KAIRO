@@ -27,7 +27,7 @@ OUT = os.path.join(HERE, "KairoPuckLed.kicad_pcb")
 FPLIB = os.path.expanduser("~/Library/Application Support/kicad/kicad-footprints")
 
 # ---------------------------------------------------------------- design
-R_BOARD = 78.0            # board radius -> dia 156 mm (leaves controller rim exposed for power/NTC)
+R_BOARD = 77.0            # board radius -> dia 154 mm (min for r75 standoffs; leaves r77-82 ring)
 HOLDER = 21.57            # LEDiL ROSE holder, square
 PIN_DX = 7.5              # holder location pins: +-7.5 mm from LED centre
 PIN_DRILL = 2.2           # for the dia 2.0 pins
