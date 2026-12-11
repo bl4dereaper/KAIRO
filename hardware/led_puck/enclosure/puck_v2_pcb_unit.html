@@ -53106,6 +53106,7 @@ function parseOBJ(txt, maxR, dropFn) {
 }
 
 // ---------- renderer / studio ----------
+
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight);
@@ -53171,9 +53172,9 @@ scene.add(floor);
 function pcbTexture() {
   const c = document.createElement('canvas'); c.width = c.height = 256;
   const g = c.getContext('2d');
-  g.fillStyle = '#123d24'; g.fillRect(0, 0, 256, 256);
+  g.fillStyle = '#256b42'; g.fillRect(0, 0, 256, 256);
   for (let i = 0; i < 26000; i++) {
-    const v = 10 + (Math.random()*18|0);
+    const v = 24 + (Math.random()*26|0);
     g.fillStyle = 'rgba(' + v + ',' + (v+26) + ',' + (v+16) + ',0.5)';
     g.fillRect(Math.random()*256, Math.random()*256, 1.5, 1.5);
   }
@@ -53189,8 +53190,8 @@ function pcbTexture() {
 }
 const pcbTex = pcbTexture();
 const MAT = {
-  pcb:   new THREE.MeshStandardMaterial({ color: 0xffffff, map: pcbTex, roughness: 0.62, metalness: 0.05, envMapIntensity: 0.5 }),
-  pcb2:  new THREE.MeshStandardMaterial({ color: 0xffffff, map: pcbTex.clone(), roughness: 0.6, metalness: 0.05, envMapIntensity: 0.5 }),
+  pcb:   new THREE.MeshStandardMaterial({ color: 0xffffff, map: pcbTex, roughness: 0.5, metalness: 0.05, envMapIntensity: 1.0, side: THREE.DoubleSide, }),
+  pcb2:  new THREE.MeshStandardMaterial({ color: 0xffffff, map: pcbTex.clone(), roughness: 0.5, metalness: 0.05, envMapIntensity: 1.0, side: THREE.DoubleSide, }),
   ceramic: new THREE.MeshStandardMaterial({ color: 0xb09468, roughness: 0.55, metalness: 0.05, envMapIntensity: 0.8 }),
   black: new THREE.MeshStandardMaterial({ color: 0x1a1c22, roughness: 0.38, metalness: 0.25, envMapIntensity: 0.9 }),
   dark:  new THREE.MeshStandardMaterial({ color: 0x22252b, roughness: 0.5, metalness: 0.1, envMapIntensity: 0.8 }),
@@ -53202,6 +53203,7 @@ const MAT = {
   can:   new THREE.MeshStandardMaterial({ color: 0x23262c, roughness: 0.45, metalness: 0.5 }),
 };
 MAT.pcb2.map = pcbTex.clone();
+
 
 const model = new THREE.Group(); scene.add(model);
 
@@ -53232,12 +53234,12 @@ const STALE_PADS = 1;
 const staleDrop = STALE_PADS ? (v) =>
   (Math.abs(v[0]-0.074) < 0.003 && v[1] > -0.001 && v[1] < 0.031) ||
   (Math.abs(v[0]+0.074) < 0.003 && v[1] > -0.031 && v[1] < 0.001) : null;
-model.add(new THREE.Mesh(parseOBJ(CTL_OBJ, 0.095, staleDrop), MAT.pcb));
+if (true) { const _cg = parseOBJ(CTL_OBJ, 0.095, staleDrop); _cg.computeVertexNormals(); model.add(new THREE.Mesh(_cg, MAT.pcb)); }
 for (const p of PARTS_CTL) model.add(makePart(p, 0));
 
 // ---------- LED board (lifts as one unit, stays put) ----------
 const ledGroup = new THREE.Group(); ledGroup.position.y = 14; model.add(ledGroup);
-ledGroup.add(new THREE.Mesh(parseOBJ(LED_OBJ, 0.095), MAT.pcb2));
+if (true) { const _lg = parseOBJ(LED_OBJ, 0.095); _lg.computeVertexNormals(); ledGroup.add(new THREE.Mesh(_lg, MAT.pcb2)); }
 
 // 32 LEDs: black can + per-wavelength lens (powered)
 for (const L of LEDS) {
