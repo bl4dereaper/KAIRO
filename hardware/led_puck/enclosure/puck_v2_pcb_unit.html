@@ -53110,21 +53110,21 @@ const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.15;
+renderer.toneMappingExposure = 1.5;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 document.body.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x0b0d11);
+scene.background = new THREE.Color(0x171b22);
 
 // environment: simple studio gradient
 {
   const c = document.createElement('canvas'); c.width = 32; c.height = 256;
   const g = c.getContext('2d');
   const gr = g.createLinearGradient(0, 0, 0, 256);
-  gr.addColorStop(0, '#d7dee8'); gr.addColorStop(0.45, '#8b93a3');
-  gr.addColorStop(1, '#14161b');
+  gr.addColorStop(0, '#eef1f7'); gr.addColorStop(0.45, '#a4abb9');
+  gr.addColorStop(1, '#2b2e35');
   g.fillStyle = gr; g.fillRect(0, 0, 32, 256);
   const tex = new THREE.CanvasTexture(c);
   tex.mapping = THREE.EquirectangularReflectionMapping;
@@ -53145,7 +53145,7 @@ function applyCamera() {
 }
 
 // lights
-const key = new THREE.DirectionalLight(0xfff1e0, 2.6);
+const key = new THREE.DirectionalLight(0xfff1e0, 3.4);
 key.position.set(200, 350, 250);
 key.castShadow = true;
 key.shadow.mapSize.set(2048, 2048);
@@ -53154,14 +53154,14 @@ key.shadow.camera.top = 220; key.shadow.camera.bottom = -220;
 key.shadow.camera.near = 1; key.shadow.camera.far = 900;
 key.shadow.bias = -0.0003; key.shadow.normalBias = 0.6;
 scene.add(key);
-const fill = new THREE.DirectionalLight(0xccddff, 0.8); fill.position.set(-350, 200, -250); scene.add(fill);
-const rim = new THREE.DirectionalLight(0xffffff, 1.6); rim.position.set(-120, 220, -380); scene.add(rim);
-scene.add(new THREE.HemisphereLight(0x8899bb, 0x222233, 0.4));
+const fill = new THREE.DirectionalLight(0xccddff, 1.4); fill.position.set(-350, 200, -250); scene.add(fill);
+const rim = new THREE.DirectionalLight(0xffffff, 2.1); rim.position.set(-120, 220, -380); scene.add(rim);
+scene.add(new THREE.HemisphereLight(0x93a4c4, 0x343840, 0.9));
 
 // floor
 const floor = new THREE.Mesh(
   new THREE.CircleGeometry(360, 48),
-  new THREE.MeshStandardMaterial({ color: 0x101216, roughness: 0.96, metalness: 0.0 }));
+  new THREE.MeshStandardMaterial({ color: 0x1d2129, roughness: 0.96, metalness: 0.0 }));
 floor.rotation.x = -Math.PI/2;
 floor.position.y = -1;
 floor.receiveShadow = true;
