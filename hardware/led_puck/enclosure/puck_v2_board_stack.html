@@ -53170,17 +53170,17 @@ for (const sx of [1,-1]) for (const sz of [1,-1]) {
 // PH16 connector: black body (34.5 x 5 x 4.5) + 16 gold pins along X
 function ph16(x, yBase, z) {
   const g = new THREE.Group();
-  const body = new THREE.Mesh(new THREE.BoxGeometry(34.5, 4.5, 5), matConn);
+  const body = new THREE.Mesh(new THREE.BoxGeometry(5, 4.5, 34.5), matConn);
   body.position.set(x, yBase + 2.25, z); g.add(body);
   for (let k = 0; k < 16; k++) {
     const p = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 6.5, 8), matPin);
-    p.position.set(x - 15 + 2*k, yBase + 5.4, z); g.add(p);
+    p.position.set(x, yBase + 5.4, z - 15 + 2*k); g.add(p);
   }
   return g;
 }
 // controller-side sockets: J1 anodes (Z+), J2 cathodes (Z-)
-model.add(ph16(0, CTL_TOP,  74));
-model.add(ph16(0, CTL_TOP, -74));
+model.add(ph16(74, CTL_TOP,  0));
+model.add(ph16(-74, CTL_TOP,  0));
 
 // ---------- LED board group (lifts on explode) ----------
 const ledGroup = new THREE.Group(); model.add(ledGroup);
@@ -53198,8 +53198,8 @@ for (const L of LEDS) {
 ledGroup.position.y = LED_BOT;
 
 // LED-side sockets on top of the LED board
-ledGroup.add(ph16(0, LED_TOP - LED_BOT,  73.9));
-ledGroup.add(ph16(0, LED_TOP - LED_BOT, -73.8));
+ledGroup.add(ph16(73.9, LED_TOP - LED_BOT,  0));
+ledGroup.add(ph16(-73.8, LED_TOP - LED_BOT,  0));
 
 // M3 screws: head on LED top, shank through board+standoff into boss
 for (const sx of [1,-1]) for (const sz of [1,-1]) {
