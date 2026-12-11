@@ -32,6 +32,9 @@ come from the KiCad exports.
 | `puck_v2_exploded_all.png` | v2 exploded stack: base → controller → LED board → faceplate |
 | `puck_v2_assembly_anim.mp4` | v2 assembly animation (4.6 s, 24 fps): base → controller → LED → faceplate snap |
 | `anim_assembly.py` | Animation build: keyframed drops + camera sweep on the saved blend |
+| `puck_v2_assembly.html` | Interactive three.js viewer: drag to orbit 360°, scroll to zoom, slider to scrub the assembly (0 = base, 100% = assembled), pose toggle for the 45° mount |
+| `puck_v2_stl_view.html` | Interactive STL check of the two printed parts (base / faceplate / both), mm scale |
+| `puck_v2_board_stack.html` | Interactive board-stack viewer: how the two PCBs connect — standoffs, screws, J1/J2 ribbon harnesses through the LED board's cable slots, explode slider |
 
 ## Concept
 
@@ -175,15 +178,29 @@ The bracket is now **part of the enclosure**, not a clamp-on accessory.
   bracket grown in as one piece: a rear boss (64 mm wide) fused to the
   wall/plate, carrying a Ø18 mm knuckle bore for the metal tilt pin and
   an integral **1/4-20 stud** (Ø12.8 × 18 mm) pointing rearward into the
-  stand receiver. Stack drops in from the face side: controller board
-  at 0 mm on four bosses at (±53, ±53), LED board at 14 mm on six wall
-  tabs at r = 76. The spare 9 mm bottom hole stays as a foot. For a
-  3/8-16 stand, bore the boss or use a brass adapter.
-- **Faceplate** (`puck_faceplate_v2.stl`) — replaces the screw-clamped
-  top cup: ring + 81.9–82.5 mm snap lip pressing the LED-board rim,
-  plus a skirt (Ø179.6 ID, 0.2 mm pinch on the 180 mm wall OD) that
-  sleeves over the base wall top with **four relief slits** at
-  45/135/225/315° so it snaps on by hand. No M3 ears, no screws.
+  stand receiver. Solid 2 mm bottom plate (no foot hole). Stack drops in
+  from the face side as **one board unit** (see below); the four
+  (±53, ±53) bosses take M3 screws. Four Ø5 face-screw posts (Ø2.2
+  pilots) rise from the wall top at r = 91.5 mm, 45/135/225/315°, clear
+  of the +X cable gates and the −X bracket. For a 3/8-16 stand, bore
+  the boss or use a brass adapter.
+- **Faceplate** (`puck_faceplate_v2.stl`) — a rim ring + skirt (Ø179.6
+  ID, 0.2 mm pinch on the 180 mm wall OD) with four relief slits at
+  45/135/225/315° so it snaps on by hand, **plus four Ø4.2 screw
+  holes** at the same r = 91.5 bolt circle: M3 self-tappers through the
+  rim into the base's posts clamp it firm. The face is open (LEDs
+  exposed, Godox-R1 style) — a dome diffuser, if wanted, is a future
+  add-on.
+
+**Board unit:** the two PCBs share the M3 hole pattern at (±53, ±53),
+so they bolt together as one sub-assembly — four **12.4 mm metal
+standoffs** between controller top (1.6 mm) and LED board bottom
+(14 mm) — then the whole unit drops into the base and four M3 screws
+run down through the stack into the bosses. The J1/J2 PH16 ribbon
+connectors sit parts-up on the controller, rim-to-rim with the LED
+board's J1/J2; the 16-wire harnesses rise through the LED board's two
+cable-slot pairs and plug in between the boards
+(`puck_v2_board_stack.html` shows exactly this).
 
 **Cable gates** (cut in the +X wall — the board is rotated 90° CCW, so
 its J3/J4/XIAO edge faces +X):
@@ -194,19 +211,22 @@ its J3/J4/XIAO edge faces +X):
   USB-C (board position −22, −62). Slot height is a guess — check
   against the XIAO foot- print before printing.
 
-Assembly: boards drop into the base, faceplate presses down over the
-wall until the skirt seats on the wall top — done. Service = pop the
-faceplate off with a spudger at a slit.
+Assembly: bolt the two boards into one unit (standoffs + 4 M3), drop
+the unit into the base, run four M3 screws down into the bosses, snap
+the faceplate on and drive four M3 self-tappers through the rim into
+the posts — everything is screwed firm as one piece. Service = 4
+faceplate screws + a spudger at a slit.
 
 **Pose:** the puck is rendered face-down at 45° (rot-Y 225°) so the
 face normal is (−0.707, 0, −0.707) and the boss/stud sits at the
 BOTTOM (0.707, 0, −0.707) — the light shines down with the bracket
 underneath. Component placement is verified in-script: controller disc
 at z = 0 (r = 82), LED disc at z = 14 (r = 82), gates per the table
-above. `puck_v2_view_*.png` are the individual renders (8 azimuths +
-face-on + underside, plus 5 exploded); the two contact sheets
-(`puck_v2_assembled_all.png`, `puck_v2_exploded_all.png`) collect
-them.
+above. The two contact sheets
+(`puck_v2_assembled_all.png`, `puck_v2_exploded_all.png`) collect the
+still renders; the interactive viewers (`puck_v2_assembly.html`,
+`puck_v2_stl_view.html`, `puck_v2_board_stack.html`) supersede the
+per-azimuth PNG set.
 
 First-pass caveats (same as v1): the 14 mm LED-board height is
 unverified, the 0.2 mm snap pinch needs a print test, the knuckle bore
@@ -227,17 +247,17 @@ stand model.
 
 ## Regenerate
 
-The script needs the two board GLBs (export from KiCad:
-`kicad-cli pcb export glb --include-pads --include-tracks ...`). The
-defaults are `/tmp/ctl.glb` and `/tmp/led.glb`; override with flags:
+The script exports the board meshes itself with `kicad-cli pcb export
+glb` straight from the two `.kicad_pcb` files (controller + LED board),
+so the boards always come in current and correct-side-up; no manual GLB
+step is needed. Then:
 
 ```bash
-blender --background --factory-startup --python enclosure.py -- \
-  --ctl /path/ctl.glb --led /path/led.glb --out /path/to/out
+blender --background --factory-startup --python enclosure_v2.py
 ```
 
-It rebuilds the scene, renders three views, writes the STL and saves a
-`.blend`. The STL is exported in millimetres (Blender scene is metres).
+It rebuilds the scene and writes the two STLs (millimetres; the Blender
+scene is metres).
 
 ## Not included
 

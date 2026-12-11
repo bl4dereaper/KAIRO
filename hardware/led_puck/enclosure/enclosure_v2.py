@@ -1,11 +1,13 @@
 """Kairo puck enclosure v2 — integrated bracket + drop-in stack + snap faceplate.
 
 v2 layout (same proven z-stack as v1, board rotated 90 CCW for even lighting):
-  plate  -8.5 .. -6.5 mm   2 mm bottom plate (9 mm spare hole stays)
+  plate  -8.5 .. -6.5 mm   2 mm solid bottom plate (closed, no spare hole)
   ctl     0.0 ..  1.6 mm   controller board on 4 bosses at world (+-53,+-53)
-  tabs   13.0 .. 14.0 mm   6 wall tabs at r=76 support the LED board
-  led    14.0 .. 15.5 mm   LED board
-  wall top 21.5 mm         faceplate snaps over the wall top
+  led    14.0 .. 15.5 mm   LED board — screwed to the controller via 12.4 mm
+                           standoffs at the shared (+-53,+-53) M3 holes, so
+                           the two boards insert as ONE unit (no wall tabs)
+  wall top 21.5 mm         faceplate snaps over the wall top AND is screwed
+                           down with 4x M3 self-tappers (r=86, 45 deg steps)
 
 Bracket is part of the base: rear boss (-X) + knuckle bore + 1/4-20 stud.
 Board rotated 90 CCW => the board's -Y edge (J3/J4 at y=-66, XIAO at
@@ -116,10 +118,11 @@ def bbox_of(o):
 # ================================================================
 base = cyl(BASE_R, WALL_TOP - PLATE_BOT, 0, 0, (WALL_TOP + PLATE_BOT) / 2,
            name="BaseWall", mat=mat_print)
-boolean(base, cyl(WALL_IN, WALL_TOP - PLATE_T + 0.01, 0, 0,
+# cup cavity: cut from the plate TOP down .. wall top (cutter stops AT plate,
+# never below PLATE_T, so the 2 mm bottom plate stays closed)
+boolean(base, cyl(WALL_IN, WALL_TOP - PLATE_T, 0, 0,
                   (WALL_TOP + PLATE_T) / 2))                 # cup cavity
-boolean(base, cyl(0.0045, PLATE_T - PLATE_BOT + 0.01, 0, 0,
-                  (PLATE_T + PLATE_BOT) / 2))                # spare 9 mm foot hole
+# (no spare hole: the plate is solid — keeps the optical stack light-tight)
 
 # controller bosses (plate top -> board bottom): holes at world (+-53,+-53)
 for i, (sx, sy) in enumerate(STANDOFFS):
@@ -127,13 +130,24 @@ for i, (sx, sy) in enumerate(STANDOFFS):
             name=f"CtlBoss{i}", mat=mat_print)
     boolean(base, b, op='UNION')
 
-# LED-board support tabs at r=76 (offset 30+60k deg: clear of the +X gates)
-for k in range(6):
-    a = math.radians(30 + 60 * k)
-    t = box(TAB_R * math.cos(a), TAB_R * math.sin(a), (TAB_Z0 + TAB_Z1) / 2,
-            0.016, 0.010, TAB_Z1 - TAB_Z0, rot=(0, 0, a),
-            name=f"LedTab{k}", mat=mat_print)
-    boolean(base, t, op='UNION')
+# (no wall tabs: the LED board bolts to the controller through 12.4 mm
+#  standoffs at the shared (+-53,+-53) M3 holes — the boards are one unit,
+#  inserted together and screwed to the bosses below)
+
+# faceplate screw posts: rise from the wall top (21.5) to the rim's top
+# plane (23.5) at r=91.5, at 45 deg steps (clear of the +X gates and -X
+# bracket). The snap rim gets matching 4.2 mm holes; M3 self-tappers
+# thread into the posts' 2.2 mm pilots and clamp the rim down.
+POST_R, POST_RADII, POST_Z0, POST_Z1 = 0.0025, 0.0915, WALL_TOP, RING_TOP
+for ang in (45, 135, 225, 315):
+    a = math.radians(ang)
+    post = cyl(POST_R, POST_Z1 - POST_Z0,
+               POST_RADII * math.cos(a), POST_RADII * math.sin(a),
+               (POST_Z0 + POST_Z1) / 2, name=f"FacePost{ang}", mat=mat_print)
+    boolean(base, post, op='UNION')
+    boolean(base, cyl(0.0011, POST_Z1 - POST_Z0 + 0.002,
+                      POST_RADII * math.cos(a), POST_RADII * math.sin(a),
+                      (POST_Z0 + POST_Z1) / 2, name=f"FacePostPilot{ang}"))
 
 # ---- integrated bracket: rear boss outside the -X wall ----
 boss_x_in = -BASE_R
@@ -182,6 +196,14 @@ for ang in (45, 135, 225, 315):
                       (WALL_TOP + SKIRT_BOT) / 2,
                       0.003, 0.010, RING_TOP - SKIRT_BOT + 0.01))  # relief slits
 
+# screw holes in the rim: match the base's face posts (r=91.5, 45 deg steps)
+for ang in (45, 135, 225, 315):
+    a = math.radians(ang)
+    boolean(face, cyl(0.0021, RING_TOP - SKIRT_BOT + 0.01,
+                      POST_RADII * math.cos(a), POST_RADII * math.sin(a),
+                      (WALL_TOP + SKIRT_BOT) / 2,
+                      name=f"FaceScrewHole{ang}"))
+
 face_root = bpy.data.objects.new("FaceRoot", None)
 bpy.context.collection.objects.link(face_root)
 face.parent = face_root
@@ -190,8 +212,20 @@ print("FACE_POLYS", len(face.data.polygons))
 # ================================================================
 # Boards — real KiCad GLB stack, rotated 90 CCW
 # ================================================================
+# ---- board meshes: export fresh from KiCad (kicad-cli) so parts land on the
+# F side, facing UP into the cavity. A stale pre-baked glb once shipped the
+# controller upside-down (parts hanging below the board). ----
+KICAD_CLI = "/Applications/KiCad.kicad/KiCad.app/Contents/MacOS/kicad-cli"
 CTL_GLB = "/tmp/ctl.glb"
 LED_GLB = "/tmp/led.glb"
+PCB_DIR = os.path.join(os.path.dirname(OUT_DIR), "pcb")
+import subprocess
+for pcb_name, out_glb in (("controller/KairoPuckCtl.kicad_pcb", CTL_GLB),
+                         ("led_board/KairoPuckLed.kicad_pcb", LED_GLB)):
+    subprocess.run([KICAD_CLI, "pcb", "export", "glb", "--output", out_glb,
+                    os.path.join(PCB_DIR, pcb_name)], check=True,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    print("GLB", out_glb, os.path.getsize(out_glb))
 
 def import_glb(path):
     before = set(bpy.data.objects)
@@ -209,11 +243,25 @@ def board_object(objs):
     return best
 
 def place_board(objs, target_xy, bottom_z):
+    # Unparent first: kicad-cli glb meshes sit under per-footprint EMPTY
+    # parents; shifting only the meshes leaves parts fighting the parent
+    # transform (they ended up ~100 mm off the board). Clear the parent so
+    # each mesh owns its world matrix, then shift the WHOLE group by one
+    # delta measured over every mesh (assembly bbox == board footprint).
+    for o in objs:
+        o.parent = None
+    xs = []; ys = []; zs = []
+    for o in objs:
+        pts = [o.matrix_world @ v.co for v in o.data.vertices]
+        xs += [p.x for p in pts]; ys += [p.y for p in pts]; zs += [p.z for p in pts]
+    # z reference: the board SLAB (biggest-area mesh), not the assembly
+    # bbox — component pins/3D models can poke below the slab.
     bo = board_object(objs)
-    mn, mx = bbox_of(bo)
-    delta = Vector((target_xy[0] - (mn.x + mx.x) / 2,
-                    target_xy[1] - (mn.y + mx.y) / 2,
-                    bottom_z - mn.z))
+    bo_pts = [bo.matrix_world @ v.co for v in bo.data.vertices]
+    bo_minz = min(p.z for p in bo_pts)
+    delta = Vector((target_xy[0] - (min(xs) + max(xs)) / 2,
+                    target_xy[1] - (min(ys) + max(ys)) / 2,
+                    bottom_z - bo_minz))
     for o in objs:
         mw = o.matrix_world.copy()
         mw.translation += delta
@@ -332,9 +380,18 @@ remap(ctl_objs)
 remap(led_objs)
 led_body_objs = add_led_bodies()
 
+# ---- 12.4 mm standoffs at the shared (+-53,+-53) M3 holes: bolt the LED
+# board to the controller so the two insert as one unit ----
+standoff_objs = []
+for sx, sy in STANDOFFS:
+    so = cyl(0.003, LED_Z - (CTL_Z + 0.0016), sx, sy,
+             (CTL_Z + 0.0016 + LED_Z) / 2,
+             name=f"Standoff{len(standoff_objs)}", mat=mat_metal)
+    standoff_objs.append(so)
+
 boards_root = bpy.data.objects.new("BoardsRoot", None)
 bpy.context.collection.objects.link(boards_root)
-for o in list(ctl_objs) + list(led_objs) + led_body_objs:
+for o in list(ctl_objs) + list(led_objs) + led_body_objs + standoff_objs:
     o.parent = boards_root
 # rotate AFTER parenting: board turned 90 CCW about the puck axis so the
 # J3/J4/XIAO edge faces +X (world) and the color groups rake evenly

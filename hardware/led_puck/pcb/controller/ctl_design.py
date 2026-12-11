@@ -40,11 +40,14 @@ def add(ref, fp, value, x, y, rot=0, nets=None):
 
 
 # --- LED board connectors ------------------------------------------------
-# On the back (the side facing the LED board): the leads come through the LED
+# On the FRONT (parts-up side): the enclosure mounts this board parts-up, so
+# the front faces the LED board above; the PH leads rise through the LED
 # board's cable slots and plug in between the two boards.
 # Rim-to-rim with the LED puck: J1 (anodes) on the LEFT, J2 (cathodes) on the
 # RIGHT, both on the equator, so pin 1 faces the same way on both boards.
-BACK = ("J1", "J2")
+# (An earlier rev had these on the BACK for a parts-down mount that no
+# longer clears the base plate — the assembly is parts-up now.)
+BACK = ()
 add("J1", "PH16", "B16B-PH-K anodes", -74, 0, 90, {n + 1: "A%d" % b for n, b in enumerate(BANDS_J1)})
 add("J2", "PH16", "B16B-PH-K cathodes", 74, 0, 270, {n + 1: "K" + group(b) for n, b in enumerate(BANDS_J2)})
 
