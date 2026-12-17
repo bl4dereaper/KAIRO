@@ -308,7 +308,7 @@
                  <cursorShape>PointingHandCursor</cursorShape>
                 </property>
                 <property name="title">
-                 <string>LED Panel Options</string>
+                 <string>LED Puck Options</string>
                 </property>
                 <layout class="QVBoxLayout" name="verticalLayout_41">
                  <item>

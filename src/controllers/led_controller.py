@@ -8,17 +8,15 @@ from controllers.led_interface import LEDInterface
 LED Controller for Controlling LED board
 Written by Sai Keshav Sasanapuri, Cecelia Ahrens, and Mallory Bridge
 
-Panel hardware (Project Kairo, Shrieve Industries):
-    ESP32-S3 DevKitC (native USB-Serial-JTAG) driving 2x PCA9685
-    (16x 12-bit PWM channels) feeding constant-current LED drivers,
-    one 16-LED panel each. See hardware/led_panel/docs/OFF_THE_SHELF_BUILD.md.
+Light hardware (Project Kairo, Shrieve Industries):
+    ESP32-S3 DevKitC (native USB-Serial-JTAG) running the puck firmware,
+    which translates these lines to two AL8860 constant-current drivers,
+    the band switches and the output-enable interlock.
 
-The serial contract is unchanged from the MISHA-style panel:
+The serial contract is unchanged:
     "<wavelength>,<intensity>\n"  turn a band on  (Kairo always sends 100)
     "0,0\n"                       all off
-at 115200 baud on the S3's native USB port. The firmware
-(hardware/led_panel/firmware/kairo_led_panel_s3/) translates these lines
-to the PCA9685 channels and the output-enable interlock.
+at 115200 baud on the S3's native USB port.
 '''
 class LEDController(LEDInterface):
 
@@ -28,7 +26,7 @@ class LEDController(LEDInterface):
 
     """Initialize and connect to LED board"""
     def __init__(self):
-        """Open up the connection to the LED panel's serial port"""
+        """Open up the connection to the LED puck's serial port"""
         try:
             port_number = self._find_port()
             if port_number is None:
@@ -54,7 +52,7 @@ class LEDController(LEDInterface):
         return None
 
     def disconnect(self):
-        """Close the connection to the LED panel"""
+        """Close the connection to the LED puck"""
         self.led_connection.close()
 
     def turn_on(self, wavelength):

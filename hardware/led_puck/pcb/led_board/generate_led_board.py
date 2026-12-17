@@ -27,7 +27,7 @@ OUT = os.path.join(HERE, "KairoPuckLed.kicad_pcb")
 FPLIB = os.path.expanduser("~/Library/Application Support/kicad/kicad-footprints")
 
 # ---------------------------------------------------------------- design
-R_BOARD = 77.0            # board radius -> dia 154 mm (min for r75 standoffs; leaves r77-82 ring)
+R_BOARD = 82.0            # board radius -> dia 164 mm, matching README + enclosure rim lip (r81.9-82.5)
 HOLDER = 21.57            # LEDiL ROSE holder, square
 PIN_DX = 7.5              # holder location pins: +-7.5 mm from LED centre
 PIN_DRILL = 2.2           # for the dia 2.0 pins
@@ -61,15 +61,14 @@ def land(band):
     return x0, x1, (x0 + x1) / 2, th
 
 
-# Cable slots: two beside each connector, 8 wires each, so the leads drop
-# through the board to the controller instead of going round the edge.
-SLOT_X, SLOT_Y0, SLOT_Y1, SLOT_W = 72.9, 19.7, 29.7, 3.0
+# Board-to-board connectors: 2.0 mm 16-pin headers (pins drop through this
+# board and snap into the matching PinSocket_1x16 on the controller, which is
+# mounted parts-up directly below; no cable harness).  Pin order matches the
+# controller board 1:1.
+J_X = 73.35                   # |x| of the pin column
+PAD_X = J_X                   # pin lands: |x| of the pin centres
 CAP = (3.0, 2.2, 5.2)         # thermal spreader: half width, y start, y end
 EXIT = 4.5                    # a track leaves a land sideways this far out
-
-# Connectors: JST B16B-PH-SM4-TB, pins along y at -15..+15 step 2.
-J_X = 73.85                   # |x| of the footprint origin
-PAD_X = J_X - 0.5             # |x| of the signal land centres
 
 # (row y, column |x|) -> band, top half then bottom half
 BANDS = {(55, 11): 365, (55, 33): 385, (33, 11): 395, (33, 33): 420,
@@ -293,12 +292,15 @@ def main():
         text(str(d["band"]), x, y + s * 8.3, 1.1)
         text("+", x - 3.0, y + s * 1.6, 1.0)
 
-    for ref, side, sx, rot in (("J1", "A", -1, 90), ("J2", "K", 1, 270)):
-        fp = pcbnew.FootprintLoad(os.path.join(FPLIB, "Connector_JST.pretty"),
-                                  "JST_PH_B16B-PH-SM4-TB_1x16-1MP_P2.00mm_Vertical")
+    # Pin 1 of J1 is at the south end (design y -15), J2 at the north end
+    # (+15): the pad->band order is unchanged from the PH rev, so the
+    # controller board's pin map and firmware stay valid.
+    for ref, side, sx, oy, rot in (("J1", "A", -1, -15, 180), ("J2", "K", 1, 15, 0)):
+        fp = pcbnew.FootprintLoad(os.path.join(FPLIB, "Connector_PinHeader_2.00mm.pretty"),
+                                  "PinHeader_1x16_P2.00mm_Vertical")
         fp.SetReference(ref)
-        fp.SetValue("B16B-PH-SM4-TB")
-        fp.SetPosition(P(sx * J_X, 0))
+        fp.SetValue("2.0mm 16P pin header")
+        fp.SetPosition(P(sx * J_X, oy))
         fp.SetOrientationDegrees(rot)
         fp.Reference().SetVisible(False)
         b.Add(fp)
@@ -309,17 +311,6 @@ def main():
                 assert abs(px - sx * PAD_X) < 0.01, (ref, p.GetNumber(), px)
                 p.SetNet(kn[pin_net(side, py)])
         text(ref, sx * 68.8, 33.0, 1.2)
-        for sy in (1, -1):                 # cable slot: stadium on Edge.Cuts
-            r = SLOT_W / 2
-            xa, xb = sx * SLOT_X - r, sx * SLOT_X + r
-            ya, yb = sy * (SLOT_Y0 + r), sy * (SLOT_Y1 - r)
-            for x in (xa, xb):
-                ln = shape(pcbnew.SHAPE_T_SEGMENT, pcbnew.Edge_Cuts)
-                ln.SetStart(P(x, ya))
-                ln.SetEnd(P(x, yb))
-            for yc, tip in ((ya, sy * SLOT_Y0), (yb, sy * SLOT_Y1)):
-                arc = shape(pcbnew.SHAPE_T_ARC, pcbnew.Edge_Cuts)
-                arc.SetArcGeometry(P(xa, yc), P(sx * SLOT_X, tip), P(xb, yc))
 
     for n, (mx, my) in enumerate(MOUNT):
         fp = pcbnew.FootprintLoad(os.path.join(FPLIB, "MountingHole.pretty"), "MountingHole_3.2mm_M3")

@@ -1,29 +1,28 @@
 """
-Kairo Control — LED Panel Tool Window
+Kairo Control — LED Puck Tool Window
 
-Manual control for the Kairo multispectral LED light panel, integrated as
+Manual control for the Kairo multispectral LED light puck, integrated as
 a tool window in the main Kairo application (Window menu, or by clicking
 the LED status chip in the top bar).
 
 Built in the Kairo design language (skeleton/macos_style.py): dark neutral
 palette, K mark, hairline top bar with device status chip, flat controls.
 
-Two board revisions, matching the original MISHA LEDS tool:
+Two board revisions:
   - Board V1: 18 bands (365-940 nm, incl. 490 / 520)
   - Board V2: 16 bands (365-940 nm)
 
 The window borrows the LED controller from the main window (LEDController
-when the panel is connected, LEDMock in test mode), so the serial
+when the puck is connected, LEDMock in test mode), so the serial
 connection is shared with the capture workflow — closing this window never
-disconnects the panel.
+disconnects the puck.
 
-Note: the current S3 panel (hardware/led_panel/docs/OFF_THE_SHELF_BUILD.md)
+Note: the current puck firmware (hardware/led_puck/firmware/)
 carries the 16-band V2 list; the V1 board's 490/520 nm bands are accepted
-by this window but ignored by that panel (it replies ERR, which Kairo
+by this window but ignored by that firmware (it replies ERR, which Kairo
 never reads).
 
-Based on the MISHA LEDS panel tool (RIT). Written for the Project Kairo
-release, designed and built by Shrieve Industries.
+Designed and built by Shrieve Industries for the Project Kairo release.
 """
 
 from PyQt5 import QtWidgets
@@ -32,12 +31,12 @@ from PyQt5.QtCore import Qt
 from controllers.led_mock import LEDMock
 from skeleton import macos_style
 
-# Board revisions from the original MISHA LEDS tool (mainwindow.ui)
-BOARD_V1 = ['365', '385', '395', '420',
+# Board definitions
+BOARD_V1 = ['365', '385', '395', '410',
             '450', '470', '490', '500', '520', '530',
             '560', '590', '615', '630',
             '660', '730', '850', '940']
-BOARD_V2 = ['365', '385', '395', '420',
+BOARD_V2 = ['365', '385', '395', '410',
             '450', '470', '500', '530',
             '560', '590', '615', '630',
             '660', '730', '850', '940']
@@ -47,7 +46,7 @@ BOARDS = {'V1': BOARD_V1, 'V2': BOARD_V2}
 # bands are dark red to suggest their invisible light). Same family as
 # the 16-band strip on the K mark.
 BAND_COLORS = {
-    '365': '#8e7dff', '385': '#7a6bff', '395': '#6b5bff', '420': '#5a4bff',
+    '365': '#8e7dff', '385': '#7a6bff', '395': '#6b5bff', '410': '#5a4bff',
     '450': '#2b6bff', '470': '#007aff', '490': '#00a2ff', '500': '#00c3ff',
     '520': '#00e0e0', '530': '#00e676', '560': '#76ff03', '590': '#ffd60a',
     '615': '#ff9f0a', '630': '#ff6b3b', '660': '#ff3b30',
@@ -101,7 +100,7 @@ QFrame#testBanner {{
 
 
 class KairoControlWindow(QtWidgets.QMainWindow):
-    """LED panel control tool window (a child of the main Kairo window)."""
+    """LED puck control tool window (a child of the main Kairo window)."""
 
     def __init__(self, main):
         """
@@ -142,7 +141,7 @@ class KairoControlWindow(QtWidgets.QMainWindow):
         body_lay.setContentsMargins(24, 18, 24, 20)
         body_lay.setSpacing(14)
 
-        # Test-mode banner (only visible when no real panel is connected)
+        # Test-mode banner (only visible when no real puck is connected)
         self.test_banner = self._build_test_banner()
         body_lay.addWidget(self.test_banner)
 
@@ -196,7 +195,7 @@ class KairoControlWindow(QtWidgets.QMainWindow):
         texts.setSpacing(0)
         word = QtWidgets.QLabel("K A I R O")
         word.setObjectName("topWordmark")
-        sub = QtWidgets.QLabel("LED PANEL CONTROL")
+        sub = QtWidgets.QLabel("LED PUCK CONTROL")
         sub.setObjectName("topSublabel")
         texts.addWidget(word)
         texts.addWidget(sub)
@@ -216,7 +215,7 @@ class KairoControlWindow(QtWidgets.QMainWindow):
         dot.setStyleSheet("color: {};".format(
             "#30d158" if connected else "#ff9f0a"))
         txt = QtWidgets.QLabel("LED \u00b7 " +
-                               ("Panel connected" if connected
+                               ("Puck connected" if connected
                                 else "Test mode"))
         txt.setObjectName("statusChipText")
         chip_lay.addWidget(dot)
@@ -234,8 +233,8 @@ class KairoControlWindow(QtWidgets.QMainWindow):
         dot.setStyleSheet("color: #ff9f0a; font-size: 9px;")
         dot.setAlignment(Qt.AlignTop)
         txt = QtWidgets.QLabel(
-            "Test mode \u2014 no LED panel detected; selections are "
-            "simulated. Connect the panel and restart Kairo to control "
+            "Test mode \u2014 no LED puck detected; selections are "
+            "simulated. Connect the puck and restart Kairo to control "
             "hardware.")
         txt.setStyleSheet("color: #a1a1a6; font-size: 11px;")
         txt.setWordWrap(True)
@@ -318,8 +317,8 @@ class KairoControlWindow(QtWidgets.QMainWindow):
                 self.led.turn_on(wl)
             except Exception as e:
                 QtWidgets.QMessageBox.warning(
-                    self, "LED Panel",
-                    "Failed to switch the LED panel:\n{}".format(e))
+                    self, "LED Puck",
+                    "Failed to switch the LED puck:\n{}".format(e))
                 self._active = None
                 self._refresh_buttons()
                 return
@@ -332,8 +331,8 @@ class KairoControlWindow(QtWidgets.QMainWindow):
                 self.led.turn_off()
             except Exception as e:
                 QtWidgets.QMessageBox.warning(
-                    self, "LED Panel",
-                    "Failed to turn off the LED panel:\n{}".format(e))
+                    self, "LED Puck",
+                    "Failed to turn off the LED puck:\n{}".format(e))
         self._refresh_buttons()
 
     def closeEvent(self, event):

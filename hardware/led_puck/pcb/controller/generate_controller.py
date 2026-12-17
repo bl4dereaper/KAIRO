@@ -409,7 +409,7 @@ def main():
         return copper, vias, failed
 
     first, best = set(), None
-    for npass in range(1, 5):
+    for npass in range(1, 7):
         copper, vias, failed = attempt(first)
         print("pass %d: tracks %d, vias %d, unrouted %d %s"
               % (npass, len(copper), len(vias), len(failed), ["%s->%s" % f for f in failed]))
@@ -439,6 +439,26 @@ def main():
         v.SetNet(kn[net])
         b.Add(v)
 
+    # drop router stubs that dangle (an end touching no pad/via/track)
+    def _connected(b, p, tol=0.02):
+        ti = pcbnew.FromMM(tol)
+        for fp in b.GetFootprints():
+            for pad in fp.Pads():
+                if (pad.GetPosition() - p).EuclideanNorm() < ti:
+                    return True
+        for t in b.GetTracks():
+            if t.Type() == pcbnew.PCB_VIA_T:
+                if (t.GetPosition() - p).EuclideanNorm() < ti:
+                    return True
+            elif t.Type() == pcbnew.PCB_TRACE_T:
+                for q in (t.GetStart(), t.GetEnd()):
+                    if (q - p).EuclideanNorm() < ti:
+                        return True
+        return False
+    for t in list(b.GetTracks()):
+        if t.Type() == pcbnew.PCB_TRACE_T:
+            if not _connected(b, t.GetStart()) or not _connected(b, t.GetEnd()):
+                b.Remove(t)
     e = pcbnew.PCB_SHAPE(b)
     e.SetShape(pcbnew.SHAPE_T_CIRCLE)
     e.SetLayer(pcbnew.Edge_Cuts)

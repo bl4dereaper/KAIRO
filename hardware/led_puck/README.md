@@ -1,7 +1,6 @@
 # Kairo Puck (in progress)
 
-Round two-board LED light unit that replaces the tile/panel design in
-`../led_panel/`. One puck carries all 16 bands, two lensed emitters per band.
+Round two-board LED light unit. One puck carries all 16 bands, two lensed emitters per band.
 Default rig is 2 pucks, up to 6 on one chain.
 
 ## Status
@@ -18,16 +17,20 @@ Default rig is 2 pucks, up to 6 on one chain.
 - Dia 164 mm, 1-layer aluminium MCPCB, 32 x 3535 LEDs on a 22 mm grid.
 - Each band is a series pair: LED A at (-x, y), LED B at (+x, y).
 - J1 (left edge) carries the 16 anode feeds, J2 (right edge) the 16 cathode
-  returns. Both are JST B16B-PH-SM4-TB. Every band is separately accessible,
-  so the controller decides how many bands can be lit at once.
+  returns. Both are 2.0 mm 16-pin through-hole headers (`PinHeader_1x16
+  _P2.00mm_Vertical`): the pins drop through this board and snap straight
+  into the matching `PinSocket_1x16_P2.00mm` on the controller below -- no
+  crimped leads, no harness. Every band is separately accessible, so the
+  controller decides how many bands can be lit at once.
+- Pin 1 of J1 is at the south end, J2 at the north end; pin n of each socket
+  mates pin n of each header, so the pad->band map is identical on both
+  boards (see `pcb/controller/ctl_design.py`).
 - One LEDiL ROSE-UV-G3 silicone lens per LED (21.57 mm square holder, two
   location pins at +-7.5 mm).
 - LED thermal pads are electrically isolated. No live backside, no gasket.
 - 6 x M3 mounting holes.
-- Four cable slots (3 x 10 mm), one above and one below each connector. The
-  leads loop from the connector through the slots to the back, 8 wires per
-  slot. The 16-way plug housing does not fit through a slot: thread
-  pre-crimped wires through first, then push them into the housing.
+- The 4 cable slots are gone with the harness: the boards connect
+  pin-to-pin through the stack.
 - Two land patterns: Luminus SST-10 (thermal pad 1.0 mm wide) and Cree XP /
   Nichia 219 (thermal pad 1.3 mm wide) for the 500, 560, 590 and 615 nm bands.
 
@@ -62,11 +65,16 @@ DRC, plots gerbers, drill, placement file and `led_board.svg`).
   - One A band and one B band can be lit together. Two bands of the same group cannot.
 - 24 V in and RS-485 on two paralleled 4-pin 3.81 mm chain connectors
   (24V, GND, A, B), solder jumper JP1 for the 120 ohm terminator.
-- J1/J2 pin numbers match the LED board 1:1 (straight 16-way PH leads).
-  Both sit on the back of the controller, facing the LED board, right behind
-  the LED board's cable slots. Nothing passes round the outside.
-- The gap between the boards has to hold the connector, plug and wire bend.
-  15 mm standoffs are a guess, not measured.
+- Snap-together: J1/J2 are 2.0 mm 16-pin sockets (`PinSocket_1x16_P2.00mm
+  _Vertical`) on the front, in the exact same x/y and rotation as the LED
+  board's pin headers, so the puck assembly drops the LED board straight
+  onto this board -- pin n into pin n -- and the six M3 standoffs hold the
+  stack. No crimped leads, no cable slots, nothing passes round the outside.
+- The board mounts parts-up, front facing the LED board's back.
+- The gap between the boards is now set by the connector stack, not the
+  standoffs: pick header pin length and socket height so the pins engage
+  fully at the chosen standoff height (the M3 holes are clearance for
+  this, not spacers in tension). 15 mm standoffs were the old guess.
 - `band_map.json` gives group, MCP23017 port and bit per band for the firmware.
 
 Rebuild and check: `pcb/controller/build.sh`. Parts and netlist live in
@@ -140,5 +148,6 @@ on real hardware.
    read off the datasheet drawing, which does not label it clearly.
 5. Confirm a distributor stocks the ROSE-UV lenses in small quantities, and
    that the lens suits the Cree and Nichia dome shapes.
-6. Ask the board house whether it will rout 3 mm slots in aluminium with
-   2.6 mm of board left to the edge.
+6. Pick real 2.0 mm header and socket parts (pin length, socket height,
+   current rating) so the J1/J2 stack mates at the chosen standoff height;
+   the board footprints are the KiCad library nominal.

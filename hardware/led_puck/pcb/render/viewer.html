@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kairo Puck — 3D viewer</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0d0f12; }
+  #app { position: fixed; inset: 0; }
+  #hud {
+    position: fixed; left: 16px; top: 14px; color: #cfd6dd;
+    font: 13px/1.45 -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: rgba(10,12,15,.55); border: 1px solid rgba(255,255,255,.12);
+    border-radius: 10px; padding: 10px 14px; pointer-events: none;
+    backdrop-filter: blur(6px);
+  }
+  #hud b { color: #fff; font-weight: 600; }
+  #hud span { color: #9aa4ad; }
+  #err {
+    position: fixed; inset: 0; display: none; place-items: center;
+    color: #ff8a8a; font: 14px/1.5 -apple-system, sans-serif; text-align: center;
+    background: #0d0f12; padding: 40px;
+  }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.js",
+    "three/addons/": "./vendor/addons/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="app"></div>
+<div id="hud"><b>Kairo Puck</b> <span>— LED board on controller</span><br>
+drag: orbit &nbsp;·&nbsp; wheel: zoom &nbsp;·&nbsp; right-drag: pan &nbsp;·&nbsp; double-click: reset view</div>
+<div id="err"></div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const errEl = document.getElementById('err');
+window.THREE = THREE;   // debug hook
+function showErr(msg) { errEl.style.display = 'grid'; errEl.textContent = msg; }
+
+// GLB layout (measured from the files): the board lies in XZ with thickness
+// along Y; the PCB mesh spans x ±0.082, y ≈ 0, z 0..0.164. File (x,y) mm maps
+// to raw GLB x = (fileX-100)/1000, z = (fileY-100)/1000 + 0.082, y = thickness.
+// Board raw slab: y -0.001..0.001 (2 mm thick). Each board is framed by its
+// PCB mesh into a wrapper group, so parts stay in the same raw frame.
+const RAW_BOT = -0.001, RAW_TOP = 0.001;      // board slab in raw GLB y
+const LED_BOT_W = 0.012;                      // LED board bottom above CTL top (10 mm gap)
+const PIN_LEN = 0.006;                        // pin length below LED board (into socket)
+const SOCKET_H = 0.0085;
+const SOCKET_W = 0.0025, SOCKET_L = 0.033;    // along x and along z (pin row)
+const PIN_R = 0.00035;
+
+// band -> [r,g,b] 0..1 (visible bands bright, IR faint)
+const BAND_RGB = {
+  365:[0.55,0.10,0.90], 385:[0.50,0.15,0.90], 395:[0.45,0.25,0.90],
+  420:[0.40,0.30,0.90], 450:[0.20,0.40,1.00], 470:[0.15,0.50,1.00],
+  500:[0.10,0.80,0.70], 530:[0.10,1.00,0.30], 560:[0.50,0.90,0.10],
+  590:[1.00,0.80,0.10], 615:[1.00,0.50,0.10], 630:[1.00,0.30,0.10],
+  660:[0.90,0.10,0.05], 730:[0.50,0.05,0.02], 850:[0.25,0.02,0.01],
+  940:[0.20,0.01,0.01],
+};
+const BANDS_BY_POS = {
+  '55,11':365,'55,33':385,'33,11':395,'33,33':420,'33,55':450,
+  '11,11':470,'11,33':500,'11,55':530,
+  '-11,11':560,'-11,33':590,'-11,55':615,
+  '-33,11':630,'-33,33':660,'-33,55':730,
+  '-55,11':850,'-55,33':940,
+};
+
+// raw GLB (x, z) from file mm, both just file/1000 — the board's raw centre
+// is (0.1, 0.1) and the framing shift removes it, so parts land on the board.
+function f2r(x, y) { return [x / 1000, y / 1000]; }
+
+function bandFor(x, y) {
+  const row = Math.round(100 - y), col = Math.round(Math.abs(x - 100));
+  return BANDS_BY_POS[row + ',' + col] ?? null;
+}
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.getElementById('app').appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0d0f12);
+
+const camera = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.001, 5);
+camera.position.set(0.16, 0.24, 0.16);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.minDistance = 0.06;
+controls.maxDistance = 0.7;
+controls.maxPolarAngle = Math.PI * 0.495;
+controls.target.set(0, 0.006, 0);
+
+scene.add(new THREE.HemisphereLight(0xbfd4ff, 0x20242a, 0.9));
+const key = new THREE.DirectionalLight(0xffffff, 1.6);
+key.position.set(0.35, 0.5, 0.4);
+scene.add(key);
+const fill = new THREE.DirectionalLight(0x88aaff, 0.5);
+fill.position.set(-0.5, 0.3, -0.4);
+scene.add(fill);
+const rim = new THREE.DirectionalLight(0xffddaa, 0.7);
+rim.position.set(0.1, -0.4, 0.5);
+scene.add(rim);
+
+// ---------- mesh helpers (parent = glTF scene / wrapper group) ----------
+function addBox(parent, w, h, d, color, x, y, z) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d),
+    new THREE.MeshStandardMaterial({ color, roughness: 0.5, metalness: 0.1 }));
+  m.position.set(x, y, z);
+  parent.add(m);
+  return m;
+}
+function addCylY(parent, r, h, color, x, y, z, seg = 12) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, seg),
+    new THREE.MeshStandardMaterial({ color, roughness: 0.35, metalness: 0.9 }));
+  m.position.set(x, y, z);   // cylinder axis is Y by default = thickness
+  parent.add(m);
+  return m;
+}
+function addSphere(parent, r, color, x, y, z, sy = 1) {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 14),
+    new THREE.MeshBasicMaterial({ color }));
+  m.position.set(x, y, z);
+  m.scale.set(1, sy, 1);
+  parent.add(m);
+  return m;
+}
+
+// ---------- load boards ----------
+const loader = new GLTFLoader();
+
+function stripCoverSheets(root) {
+  root.traverse(o => {
+    if (!o.isMesh) return;
+    const c = o.material?.color;
+    if (!c) return;
+    if (!(c.r > 0.92 && c.g > 0.92 && c.b > 0.92)) return;
+    const b = new THREE.Box3().setFromObject(o);
+    const s = new THREE.Vector3(); b.getSize(s);
+    if (s.x > 0.05 && s.z > 0.05 && s.y < 0.003) {   // large, paper-thin white sheet
+      o.parent?.remove(o);
+    }
+  });
+}
+
+// Find the board's PCB mesh (named *_PCB, thin in Y); fall back to the largest
+// thin slab.
+function findPcb(root) {
+  let best = null, bestArea = 0;
+  root.traverse(o => {
+    if (!o.isMesh) return;
+    const b = new THREE.Box3().setFromObject(o);
+    const s = new THREE.Vector3(); b.getSize(s);
+    const thick = Math.min(s.x, s.y, s.z);
+    const dims = [s.x, s.y, s.z].sort((a, b) => b - a);
+    const area = dims[0] * dims[1];
+    if (thick < 0.0035 && area > 0.01) {
+      const isPcb = /PCB/i.test(o.name || '');
+      if (isPcb && area > bestArea) { bestArea = area; best = b; }
+      else if (!isPcb && !best && area > bestArea) { bestArea = area; best = b; }
+    }
+  });
+  return best;
+}
+
+// Build one board: wrapper group holds the glTF scene and its parts, all in the
+// GLB's own coordinate frame. The group is shifted so the PCB's XZ centre is at
+// the origin and its bottom sits at yBottom.
+function buildBoard(glb, yBottom, partsFn, name) {
+  return new Promise((res, rej) => {
+    loader.load(glb, g => {
+      const grp = new THREE.Group();
+      stripCoverSheets(g.scene);
+      grp.add(g.scene);
+      partsFn(g.scene);                 // parts in the same raw GLB frame
+      const pcb = findPcb(grp);
+      const c = pcb.getCenter(new THREE.Vector3());
+      grp.position.set(-c.x, yBottom - pcb.min.y, -c.z);
+      scene.add(grp);
+      const b = new THREE.Box3().setFromObject(grp);
+      window.__boards = window.__boards || [];
+      window.__boards.push({ name, min: b.min, max: b.max });
+      window.__groups = window.__groups || [];
+      window.__groups.push({ name, grp });
+      res(grp);
+    }, undefined, rej);
+  });
+}
+
+function ctlParts(root) {
+  for (const sx of [26.65, 173.35]) {
+    const [gx, gz] = f2r(sx, 100);
+    addBox(root, SOCKET_W, SOCKET_H, SOCKET_L, 0x141414, gx, RAW_TOP + SOCKET_H / 2, gz);
+  }
+  loadJSON('holes.json').then(holes => {
+    for (const [hx, hy] of holes) {
+      const [gx, gz] = f2r(hx, hy);
+      // CTL raw bottom (-0.001) up to LED bottom in CTL frame (0.011)
+      addCylY(root, 0.0028, 0.012, 0xb9c2cc, gx, 0.005, gz, 20);
+    }
+  }).catch(e => console.warn('holes.json failed', e));
+}
+
+function ledParts(root) {
+  for (const fx of [26.65, 173.35]) {
+    for (let i = 0; i < 16; i++) {
+      const py = 85 + 2 * i;
+      const [gx, gz] = f2r(fx, py);
+      // from LED board bottom (raw -0.001) down 6 mm
+      addCylY(root, PIN_R, PIN_LEN, 0xd8b25a, gx, RAW_BOT - PIN_LEN / 2, gz, 10);
+    }
+  }
+  loadJSON('leds.json').then(leds => {
+    let n = 0;
+    for (const d of leds) {
+      const band = bandFor(d.x, d.y);
+      if (!band) continue;
+      const [gx, gz] = f2r(d.x, d.y);
+      const rgb = BAND_RGB[band];
+      addBox(root, 0.00175, 0.0003, 0.00175, 0xf0f0f0, gx, RAW_TOP + 0.00015, gz);
+      addSphere(root, 0.0015, new THREE.Color(...rgb).multiplyScalar(1.6), gx, RAW_TOP + 0.00075, gz, 0.9);
+      n++;
+    }
+    console.log('lenses:', n);
+  }).catch(e => console.warn('leds.json failed', e));
+}
+
+async function loadJSON(f) { return await (await fetch(f)).json(); }
+
+function onReady() {
+  document.getElementById('hud').innerHTML =
+    '<b>Kairo Puck</b> <span>— LED board on controller</span><br>' +
+    'drag: orbit · wheel: zoom · right-drag: pan · double-click: reset';
+}
+
+Promise.all([
+  buildBoard('ctl.glb', 0, ctlParts, 'ctl'),
+  buildBoard('led.glb', LED_BOT_W, ledParts, 'led'),
+]).then(onReady).catch(e => showErr('Failed to load boards: ' + e));
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+renderer.domElement.addEventListener('pointerdown', () => { controls.autoRotate = false; });
+controls.autoRotate = true;
+controls.autoRotateSpeed = 0.9;
+
+function resetView() {
+  camera.position.set(0.16, 0.24, 0.16);
+  controls.target.set(0, 0.006, 0);
+  controls.update();
+}
+renderer.domElement.addEventListener('dblclick', resetView);
+
+renderer.setAnimationLoop(() => {
+  controls.update();
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>

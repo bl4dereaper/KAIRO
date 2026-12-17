@@ -15,9 +15,11 @@ Ref,Val,Package,PosX,PosY,Rot,Side
 "D3","SMBJ26A","D_SMB",106.200000,-153.000000,0.000000,top
 "D4","B5819W","D_SOD-123",63.500000,-152.000000,0.000000,top
 "F1","PTC 2A 33V","Fuse_1812_4532Metric",98.000000,-154.500000,0.000000,top
-"J3","MC 1,5/4-G-3,81 chain","PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal",94.285000,-166.000000,0.000000,top
-"J4","MC 1,5/4-G-3,81 chain","PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal",114.285000,-166.000000,0.000000,top
-"J5","B2B-PH-K NTC 10k","JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical",50.000000,-70.000000,0.000000,top
+"J1","2.0mm 16P socket, anodes","PinSocket_1x16_P2.00mm_Vertical",26.650000,-115.000000,180.000000,top
+"J2","2.0mm 16P socket, cathodes","PinSocket_1x16_P2.00mm_Vertical",173.350000,-85.000000,0.000000,top
+"J3","MC 1,5/4-G-3,81 chain","PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal",94.285000,-175.000000,0.000000,top
+"J4","MC 1,5/4-G-3,81 chain","PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal",114.285000,-175.000000,0.000000,top
+"J5","B2B-PH-K NTC 10k","JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical",28.000000,-66.000000,0.000000,top
 "L1","SRR1260-101M","L_Bourns_SRR1260",114.500000,-71.500000,0.000000,top
 "L2","SRR1260-101M","L_Bourns_SRR1260",130.500000,-147.500000,0.000000,top
 "LED1","green","LED_0603_1608Metric",58.000000,-138.000000,0.000000,top

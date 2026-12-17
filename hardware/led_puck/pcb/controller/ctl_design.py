@@ -28,6 +28,7 @@ FP = {  # key -> (library, footprint)
     "FUSE": ("Fuse", "Fuse_1812_4532Metric"), "R78": ("Converter_DCDC", "Converter_DCDC_RECOM_R-78E-0.5_THT"),
     "MC4": ("Connector_Phoenix_MC", "PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal"),
     "PH16": ("Connector_JST", "JST_PH_B16B-PH-K_1x16_P2.00mm_Vertical"),
+    "PS16": ("Connector_PinSocket_2.00mm", "PinSocket_1x16_P2.00mm_Vertical"),
     "PH2": ("Connector_JST", "JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"),
     "LED": ("LED_SMD", "LED_0603_1608Metric"), "JP": ("Jumper", "SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm"),
     "XIAO": ("Kairo", "XIAO-ESP32-S3-DIP"),
@@ -40,16 +41,17 @@ def add(ref, fp, value, x, y, rot=0, nets=None):
 
 
 # --- LED board connectors ------------------------------------------------
-# On the FRONT (parts-up side): the enclosure mounts this board parts-up, so
-# the front faces the LED board above; the PH leads rise through the LED
-# board's cable slots and plug in between the two boards.
-# Rim-to-rim with the LED puck: J1 (anodes) on the LEFT, J2 (cathodes) on the
-# RIGHT, both on the equator, so pin 1 faces the same way on both boards.
+# Snap-together: 2.0 mm 16-pin sockets on the FRONT (parts-up side, facing the
+# LED board above) that the LED board's PinHeader_1x16_P2.00mm pins drop
+# straight into -- no cable harness, no cable slots.  J1 (anodes) on the LEFT,
+# J2 (cathodes) on the RIGHT, both on the equator; placement (and pin 1
+# direction) matches generate_led_board.py exactly, so pin n of the socket
+# mates with pin n of the header and the pad->band map is unchanged.
 # (An earlier rev had these on the BACK for a parts-down mount that no
-# longer clears the base plate — the assembly is parts-up now.)
+# longer clears the base plate -- the assembly is parts-up now.)
 BACK = ()
-add("J1", "PH16", "B16B-PH-K anodes", -74, 0, 90, {n + 1: "A%d" % b for n, b in enumerate(BANDS_J1)})
-add("J2", "PH16", "B16B-PH-K cathodes", 74, 0, 270, {n + 1: "K" + group(b) for n, b in enumerate(BANDS_J2)})
+add("J1", "PS16", "2.0mm 16P socket, anodes", -73.35, -15, 180, {n + 1: "A%d" % b for n, b in enumerate(BANDS_J1)})
+add("J2", "PS16", "2.0mm 16P socket, cathodes", 73.35, 15, 0, {n + 1: "K" + group(b) for n, b in enumerate(BANDS_J2)})
 
 # --- 16 band switches: P-FET + gate pull-up + gate series resistor --------
 BANDMAP = {}  # band -> dict(group, port, bit)
@@ -100,8 +102,8 @@ add("U1", "XIAO", "XIAO ESP32-S3", -22, -62, 270,
     {1: "PWMA", 2: "PWMB", 4: "NTC", 5: "SDA", 6: "SCL", 7: "TX", 8: "RX", 9: "DE", 11: "STAT",
      12: "3V3", 13: "GND", 14: "VUSB"})
 chain = {1: "VBUS24", 2: "GND", 3: "RSA", 4: "RSB"}
-add("J3", "MC4", "MC 1,5/4-G-3,81 chain", -5.715, -79, 0, chain)
-add("J4", "MC4", "MC 1,5/4-G-3,81 chain", 14.285, -79, 0, chain)
+add("J3", "MC4", "MC 1,5/4-G-3,81 chain", -5.715, -75, 0, chain)
+add("J4", "MC4", "MC 1,5/4-G-3,81 chain", 14.285, -75, 0, chain)
 add("F1", "FUSE", "PTC 2A 33V", -2, -54.5, 0, {1: "VBUS24", 2: "V24"})
 add("D3", "SMB", "SMBJ26A", 6.2, -53, 0, {1: "V24", 2: "GND"})
 add("C20", "CP", "100u 35V", 16.5, -49.5, 0, {1: "V24", 2: "GND"})

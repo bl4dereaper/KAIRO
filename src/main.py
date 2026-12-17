@@ -114,10 +114,10 @@ class Ui(QtWidgets.QMainWindow):
         QtWidgets.QApplication.processEvents()
         try:
             self.led_control = LEDController()
-            self._set_led_status("Panel connected", "on")
+            self._set_led_status("Puck connected", "on")
         except ValueError as e:
             self._set_led_status("Test mode", "warn")
-            init_text += ('LED panel not detected — CAMERA TEST MODE: capture can '
+            init_text += ('LED puck not detected — CAMERA TEST MODE: capture can '
                           'run without the LEDs (no per-band LED switching; frames '
                           'are taken under continuous/ambient light).\n')
 
@@ -184,7 +184,7 @@ class Ui(QtWidgets.QMainWindow):
             # The LED chip doubles as the shortcut to Kairo Control
             self._led_chip_frame = chip
             chip.installEventFilter(self)
-            chip.setToolTip("Open Kairo Control (LED panel)")
+            chip.setToolTip("Open Kairo Control (LED puck)")
             chip.setCursor(QtCore.Qt.PointingHandCursor)
         self.statusBarLayout.addWidget(chip)
         return (dot, txt)
@@ -351,7 +351,7 @@ class Ui(QtWidgets.QMainWindow):
             action.triggered.connect(
                 lambda _checked=False, c=command: self._sendEditCommand(c))
 
-        # Window menu: the LED panel control tool window
+        # Window menu: the LED puck control tool window
         window_menu = menubar.addMenu("Window")
         window_menu.addAction("Kairo Control").triggered.connect(
             self.openLedControl)
@@ -364,7 +364,7 @@ class Ui(QtWidgets.QMainWindow):
         help_menu.addAction("About Kairo").triggered.connect(
             self.showAboutKairo)
 
-    '''Opens (or re-focuses) the Kairo Control LED panel tool window'''
+    '''Opens (or re-focuses) the Kairo Control LED puck tool window'''
 
     def openLedControl(self):
         """Single-instance tool window; borrows the main window's LED
@@ -527,23 +527,23 @@ class Ui(QtWidgets.QMainWindow):
             self.message_box.show_error(message="Camera not connected. "
                                                 "Ensure wired connection and select camera to try again.")
         elif isinstance(self.led_control, LEDMock) and not isinstance(self.camera_control, CameraMock):
-            # Real camera but no LED panel: CAMERA TEST MODE. The LED
+            # Real camera but no LED puck: CAMERA TEST MODE. The LED
             # controller is a no-op mock, so per-band LED switching is
             # skipped and all bands are captured under continuous/ambient
             # light — enough to exercise the full camera pipeline.
             self.message_box.show_warning(
                 title="Camera Test Mode",
-                message="No LED panel detected.\n\nContinuing in CAMERA TEST "
+                message="No LED puck detected.\n\nContinuing in CAMERA TEST "
                         "MODE: per-band LED switching is disabled and all "
                         "bands will be captured under continuous/ambient "
-                        "light.\n\nConnect the LED panel later and select its "
+                        "light.\n\nConnect the LED puck later and select its "
                         "version for full multispectral capture.")
             self.setPageWithinPage(self.pages, self.capturingPage,
                                    self.capturingOps, self.metadataOp)
         else:
-            # Either a real LED panel, or full demo mode (mock camera + mock LEDs)
+            # Either a real LED puck, or full demo mode (mock camera + mock LEDs)
             self.setPageWithinPage(self.pages, self.capturingPage, self.capturingOps, self.metadataOp)
-    '''Sets the LED panel version to version 1'''
+    '''Sets the LED puck version to version 1'''
 
     def LEDvSelected(self, version='Version 2'):
         try:
@@ -552,30 +552,30 @@ class Ui(QtWidgets.QMainWindow):
 
             if version == 'Version 1':
                 # Different versions have different LED wavelengths
-                self.led_control.wavelength_list = ['365', '385', '395', '420',
+                self.led_control.wavelength_list = ['365', '385', '395', '410',
                                                     '450', '470', '490', '520',
                                                     '560', '590', '615', '630',
                                                     '660', '730', '850', '940']
             elif version == 'Version 2':
                 # Different versions have different LED wavelengths
-                self.led_control.wavelength_list = ['365', '385', '395', '420',
+                self.led_control.wavelength_list = ['365', '385', '395', '410',
                                                     '450', '470', '500', '530',
                                                     '560', '590', '615', '630',
                                                     '660', '730', '850', '940']
 
             self.message_box.show_info(message="LEDs connected successfully")
-            self._set_starting_info(self.intro_text + '\n{} LED panel initialization successful\n'.format(version))
+            self._set_starting_info(self.intro_text + '\n{} LED puck initialization successful\n'.format(version))
         except ValueError as e:
             if isinstance(self.camera_control, CameraMock):
                 # Demo mode: keep the mock LEDs so the full flow stays usable
                 self._set_starting_info(self.intro_text +
                                           '\nRunning in MOCK LED mode (demo only). '
-                                          'No LED panel detected.\n')
+                                          'No LED puck detected.\n')
                 return
-            self._set_starting_info(self.intro_text + '\nLED panel initialization failed, ensure wired '
+            self._set_starting_info(self.intro_text + '\nLED puck initialization failed, ensure wired '
                                                         'connection to computer and select LED version to try '
                                                         'again.\n')
-            self.message_box.show_error(message="LED panel initialization failed")
+            self.message_box.show_error(message="LED puck initialization failed")
 
     def _camera_combo_changed(self, index):
         """The user picked a camera from the start-page dropdown:
