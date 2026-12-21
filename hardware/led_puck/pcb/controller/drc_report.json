@@ -1,0 +1,613 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-21T13:41:31",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.7",
+    "schematic_parity": [],
+    "source": "KairoPuckCtl.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Footprint F1",
+                    "pos": {
+                        "x": 98.0,
+                        "y": 154.5
+                    },
+                    "uuid": "548071f7-46ac-4a31-8e49-2a4af4ea2f26"
+                },
+                {
+                    "description": "Footprint J3",
+                    "pos": {
+                        "x": 103.8,
+                        "y": 162.0
+                    },
+                    "uuid": "cd3472c0-af48-44b8-b15d-6c7f70b7fa8e"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Footprint D3",
+                    "pos": {
+                        "x": 106.2,
+                        "y": 153.0
+                    },
+                    "uuid": "5c8a489a-7e4b-4532-8b4d-d1e67d7719a2"
+                },
+                {
+                    "description": "Footprint J4",
+                    "pos": {
+                        "x": 123.8,
+                        "y": 162.0
+                    },
+                    "uuid": "c06a1b44-73c4-4034-b09a-3b808fc02332"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Footprint D3",
+                    "pos": {
+                        "x": 106.2,
+                        "y": 153.0
+                    },
+                    "uuid": "5c8a489a-7e4b-4532-8b4d-d1e67d7719a2"
+                },
+                {
+                    "description": "Footprint J3",
+                    "pos": {
+                        "x": 103.8,
+                        "y": 162.0
+                    },
+                    "uuid": "cd3472c0-af48-44b8-b15d-6c7f70b7fa8e"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Circle on Edge.Cuts",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "3b428d1c-5c86-47f6-8b5f-745764838234"
+                },
+                {
+                    "description": "Segment of J5 on F.Silkscreen",
+                    "pos": {
+                        "x": 26.89,
+                        "y": 63.89
+                    },
+                    "uuid": "8d9d8089-57cf-4473-8e72-e6fddef56297"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Circle on Edge.Cuts",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "3b428d1c-5c86-47f6-8b5f-745764838234"
+                },
+                {
+                    "description": "Rectangle of J5 on F.Silkscreen",
+                    "pos": {
+                        "x": 25.94,
+                        "y": 64.19
+                    },
+                    "uuid": "b468baf7-7877-49c3-ad4c-32be1479673c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text '24V GND A B' on F.Silkscreen",
+                    "pos": {
+                        "x": 82.0,
+                        "y": 162.0
+                    },
+                    "uuid": "d53e398d-1eef-4d59-a8ca-b89242477eb5"
+                },
+                {
+                    "description": "PTH pad 4 [NTC] of U1",
+                    "pos": {
+                        "x": 85.62,
+                        "y": 162.0
+                    },
+                    "uuid": "6b57dbcb-6c2b-41b3-afe6-4ad7659355ec"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text '24V GND A B' on F.Silkscreen",
+                    "pos": {
+                        "x": 82.0,
+                        "y": 162.0
+                    },
+                    "uuid": "d53e398d-1eef-4d59-a8ca-b89242477eb5"
+                },
+                {
+                    "description": "Pad 4 [NTC] of U1 on F.Cu",
+                    "pos": {
+                        "x": 86.455,
+                        "y": 162.0
+                    },
+                    "uuid": "ebfd6621-16b3-425c-8954-46322c780dba"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of J3 on F.Silkscreen",
+                    "pos": {
+                        "x": 103.8,
+                        "y": 163.0
+                    },
+                    "uuid": "b3ef1153-5b0a-4328-98f6-918dfe884f38"
+                },
+                {
+                    "description": "PTH pad 1 [VBUS24] of J3",
+                    "pos": {
+                        "x": 103.8,
+                        "y": 162.0
+                    },
+                    "uuid": "83cef8c3-a041-450c-9ef3-37eab3012c79"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of J3 on F.Silkscreen",
+                    "pos": {
+                        "x": 103.8,
+                        "y": 164.6
+                    },
+                    "uuid": "c372535c-9e2b-4c9d-9abf-9077acfd9946"
+                },
+                {
+                    "description": "PTH pad 1 [VBUS24] of J3",
+                    "pos": {
+                        "x": 103.8,
+                        "y": 162.0
+                    },
+                    "uuid": "83cef8c3-a041-450c-9ef3-37eab3012c79"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of J3 on F.Silkscreen",
+                    "pos": {
+                        "x": 104.6,
+                        "y": 163.6
+                    },
+                    "uuid": "2a5984fa-982b-4bd9-9fe8-bc8faa36e0c0"
+                },
+                {
+                    "description": "PTH pad 1 [VBUS24] of J3",
+                    "pos": {
+                        "x": 103.8,
+                        "y": 162.0
+                    },
+                    "uuid": "83cef8c3-a041-450c-9ef3-37eab3012c79"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text '24V GND A B' on F.Silkscreen",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 162.0
+                    },
+                    "uuid": "589e0627-0737-45b7-8adc-6bb7304b90fc"
+                },
+                {
+                    "description": "PTH pad 4 [RSB] of J4",
+                    "pos": {
+                        "x": 111.2,
+                        "y": 162.0
+                    },
+                    "uuid": "32bcc5ae-7020-4564-9005-2c05177679c7"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Rectangle of J3 on F.Silkscreen",
+                    "pos": {
+                        "x": 106.8,
+                        "y": 169.5
+                    },
+                    "uuid": "c63be39d-32fd-4748-889a-2de229afdc32"
+                },
+                {
+                    "description": "PTH pad 4 [RSB] of J3",
+                    "pos": {
+                        "x": 91.2,
+                        "y": 162.0
+                    },
+                    "uuid": "d1487f0d-292f-4182-8798-e38015f6580b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Rectangle of J3 on F.Silkscreen",
+                    "pos": {
+                        "x": 106.8,
+                        "y": 169.5
+                    },
+                    "uuid": "c63be39d-32fd-4748-889a-2de229afdc32"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of J3",
+                    "pos": {
+                        "x": 99.6,
+                        "y": 162.0
+                    },
+                    "uuid": "883a30dd-eb3e-4c0f-9055-599d2d71482a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Rectangle of J3 on F.Silkscreen",
+                    "pos": {
+                        "x": 106.8,
+                        "y": 169.5
+                    },
+                    "uuid": "c63be39d-32fd-4748-889a-2de229afdc32"
+                },
+                {
+                    "description": "PTH pad 3 [RSA] of J3",
+                    "pos": {
+                        "x": 95.4,
+                        "y": 162.0
+                    },
+                    "uuid": "b271b30e-9847-4169-a2f6-35572ed2ed9e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Rectangle of J3 on F.Silkscreen",
+                    "pos": {
+                        "x": 106.8,
+                        "y": 169.5
+                    },
+                    "uuid": "c63be39d-32fd-4748-889a-2de229afdc32"
+                },
+                {
+                    "description": "PTH pad 1 [VBUS24] of J3",
+                    "pos": {
+                        "x": 103.8,
+                        "y": 162.0
+                    },
+                    "uuid": "83cef8c3-a041-450c-9ef3-37eab3012c79"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text 'CHAIN' on F.Silkscreen",
+                    "pos": {
+                        "x": 88.0,
+                        "y": 160.0
+                    },
+                    "uuid": "bba5ed6a-8106-48ec-8c08-00ab0d342375"
+                },
+                {
+                    "description": "Pad 5 [SDA] of U1 on F.Cu",
+                    "pos": {
+                        "x": 86.455,
+                        "y": 159.46
+                    },
+                    "uuid": "5e06bd08-52d4-4884-aa9f-f2db4f63d94c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text 'CHAIN' on F.Silkscreen",
+                    "pos": {
+                        "x": 88.0,
+                        "y": 160.0
+                    },
+                    "uuid": "bba5ed6a-8106-48ec-8c08-00ab0d342375"
+                },
+                {
+                    "description": "PTH pad 5 [SDA] of U1",
+                    "pos": {
+                        "x": 85.62,
+                        "y": 159.46
+                    },
+                    "uuid": "8b0a3ad4-69af-46a2-983b-66555909bcb7"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text 'CHAIN' on F.Silkscreen",
+                    "pos": {
+                        "x": 116.0,
+                        "y": 160.0
+                    },
+                    "uuid": "a0f62f90-e17c-4c4a-8f22-2b73c27e36a0"
+                },
+                {
+                    "description": "PTH pad 3 [RSA] of J4",
+                    "pos": {
+                        "x": 115.4,
+                        "y": 162.0
+                    },
+                    "uuid": "fdf30cbf-606e-41f1-9183-337dd2acb5d5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of J4 on F.Silkscreen",
+                    "pos": {
+                        "x": 123.8,
+                        "y": 163.0
+                    },
+                    "uuid": "648e06a0-b167-4d36-b56d-96ca7629df60"
+                },
+                {
+                    "description": "PTH pad 1 [VBUS24] of J4",
+                    "pos": {
+                        "x": 123.8,
+                        "y": 162.0
+                    },
+                    "uuid": "24a0a65a-6df6-481d-b3f8-9f693d5f5ce3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of J4 on F.Silkscreen",
+                    "pos": {
+                        "x": 123.8,
+                        "y": 164.6
+                    },
+                    "uuid": "8c282f6f-5357-4d36-894d-c82a9734b031"
+                },
+                {
+                    "description": "PTH pad 1 [VBUS24] of J4",
+                    "pos": {
+                        "x": 123.8,
+                        "y": 162.0
+                    },
+                    "uuid": "24a0a65a-6df6-481d-b3f8-9f693d5f5ce3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of J4 on F.Silkscreen",
+                    "pos": {
+                        "x": 124.6,
+                        "y": 163.6
+                    },
+                    "uuid": "fb409b3b-b279-4d2e-825e-82ea6508e9d7"
+                },
+                {
+                    "description": "PTH pad 1 [VBUS24] of J4",
+                    "pos": {
+                        "x": 123.8,
+                        "y": 162.0
+                    },
+                    "uuid": "24a0a65a-6df6-481d-b3f8-9f693d5f5ce3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Rectangle of J4 on F.Silkscreen",
+                    "pos": {
+                        "x": 126.8,
+                        "y": 169.5
+                    },
+                    "uuid": "4ee26b1f-fae2-4c60-9cce-ef2663362bdd"
+                },
+                {
+                    "description": "PTH pad 1 [VBUS24] of J4",
+                    "pos": {
+                        "x": 123.8,
+                        "y": 162.0
+                    },
+                    "uuid": "24a0a65a-6df6-481d-b3f8-9f693d5f5ce3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Rectangle of J4 on F.Silkscreen",
+                    "pos": {
+                        "x": 126.8,
+                        "y": 169.5
+                    },
+                    "uuid": "4ee26b1f-fae2-4c60-9cce-ef2663362bdd"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of J4",
+                    "pos": {
+                        "x": 119.6,
+                        "y": 162.0
+                    },
+                    "uuid": "6cdea269-da14-40b1-9af1-dcba091136aa"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Rectangle of J4 on F.Silkscreen",
+                    "pos": {
+                        "x": 126.8,
+                        "y": 169.5
+                    },
+                    "uuid": "4ee26b1f-fae2-4c60-9cce-ef2663362bdd"
+                },
+                {
+                    "description": "PTH pad 3 [RSA] of J4",
+                    "pos": {
+                        "x": 115.4,
+                        "y": 162.0
+                    },
+                    "uuid": "fdf30cbf-606e-41f1-9183-337dd2acb5d5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Rectangle of J4 on F.Silkscreen",
+                    "pos": {
+                        "x": 126.8,
+                        "y": 169.5
+                    },
+                    "uuid": "4ee26b1f-fae2-4c60-9cce-ef2663362bdd"
+                },
+                {
+                    "description": "PTH pad 4 [RSB] of J4",
+                    "pos": {
+                        "x": 111.2,
+                        "y": 162.0
+                    },
+                    "uuid": "32bcc5ae-7020-4564-9005-2c05177679c7"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        }
+    ]
+}

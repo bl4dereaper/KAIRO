@@ -11,7 +11,7 @@ Qty,Value,Footprint,Refs
 1,"PTC 2A 33V","Fuse_1812_4532Metric","F1"
 1,"2.0mm 16P socket, anodes","PinSocket_1x16_P2.00mm_Vertical","J1"
 1,"2.0mm 16P socket, cathodes","PinSocket_1x16_P2.00mm_Vertical","J2"
-2,"MC 1,5/4-G-3,81 chain","PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal","J3 J4"
+2,"Mini-Fit Jr 4P chain","Mini-Fit_Jr_4P_1x04_P4.20mm_Horizontal","J3 J4"
 1,"B2B-PH-K NTC 10k","JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical","J5"
 1,"terminate","SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm","JP1"
 2,"SRR1260-101M","L_Bourns_SRR1260","L1 L2"

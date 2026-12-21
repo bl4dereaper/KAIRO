@@ -489,55 +489,7 @@
 		(thermal_bridge_angle 45)
 		(uuid "6b725fd4-d6f0-46bf-b3e0-7ec07cc05622")
 	)
-	(model "${AMZPATH}/3dmodels/AMz3D.3dshapes/XIAO-nRF52840 v15.step"
-		(hide yes)
-		(offset
-			(xyz -1.778 -6.096 0.381)
-		)
-		(scale
-			(xyz 1 1 1)
-		)
-		(rotate
-			(xyz -90 0 0)
-		)
-	)
-	(model "${AMZPATH}/3dmodels/AMz3D.3dshapes/Seeeduino XIAO SAMD21 v4.step"
-		(offset
-			(xyz 0 0 0)
-		)
-		(scale
-			(xyz 1 1 1)
-		)
-		(rotate
-			(xyz 0 0 0)
-		)
-	)
-	(model "${AMZPATH}/3dmodels/AMz3D.3dshapes/Seeed Studio XIAO RP2040 v26.step"
-		(hide yes)
-		(offset
-			(xyz 0 0 0)
-		)
-		(scale
-			(xyz 1 1 1)
-		)
-		(rotate
-			(xyz 0 0 90)
-		)
-	)
-	(model "${AMZPATH}/3dmodels/AMz3D.3dshapes/Seeed Studio XIAO-ESP32-C3.step"
-		(hide yes)
-		(offset
-			(xyz -1.7018 -6.096 0)
-		)
-		(scale
-			(xyz 1 1 1)
-		)
-		(rotate
-			(xyz -90 0 0)
-		)
-	)
-	(model "${AMZPATH}/3dmodels/AMz3D.3dshapes/XIAO-ESP32S3 v2.step"
-		(hide yes)
+	(model "${KIPRJMOD}/3dmodels/XIAO-ESP32S3.step"
 		(offset
 			(xyz -1.778 -6.1722 0)
 		)
@@ -547,5 +499,4 @@
 		(rotate
 			(xyz -90 0 0)
 		)
-	)
-)
+	))

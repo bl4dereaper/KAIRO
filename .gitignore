@@ -26,3 +26,6 @@ dist/
 
 # Blender backups
 *.blend1
+
+# router debug dumps
+hardware/led_puck/pcb/controller/fail_*.txt

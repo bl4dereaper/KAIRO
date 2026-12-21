@@ -10,7 +10,7 @@ Controller,2,1u 50V,C_1206_3216Metric,C13 C14,
 Controller,2,4k7,R_0603_1608Metric,R2 R3,
 Controller,2,AL8860WT-7,TSOT-23-5,U6 U7,
 Controller,2,B240A,D_SMA,D1 D2,
-Controller,2,"MC 1,5/4-G-3,81 chain","PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal",J3 J4,"Phoenix MC 1,5/4-G-3,81 4-pin - order from Phoenix/Digikey"
+Controller,2,"Mini-Fit Jr 4P chain","Mini-Fit_Jr_4P_1x04_P4.20mm_Horizontal",J3 J4,"Molex Mini-Fit Jr 4-circuit single-row right-angle header 0039303045 - order from Molex/Digi-Key"
 Controller,2,SRR1260-101M,L_Bourns_SRR1260,L1 L2,
 Controller,2,TBD62083AFWG,SOIC-18W_7.5x11.6mm_P1.27mm,U3 U4,
 Controller,1,100u 35V,CP_Elec_8x10,C20,

@@ -1,20 +1,20 @@
 ** Drc report for KairoPuckCtl.kicad_pcb **
-** Created on 2026-12-17T10:43:47 **
+** Created on 2026-12-21T13:41:30 **
 ** Report includes: Errors, Warnings, Exclusions **
 
-** Found 7 DRC violations **
-[silk_edge_clearance]: Silkscreen clipped by board edge
-    Rule: board setup constraints silk; warning
-    @(100.0000 mm, 100.0000 mm): Circle on Edge.Cuts
-    @(111.5750 mm, 173.6900 mm): Segment of J4 on F.Silkscreen
-[silk_edge_clearance]: Silkscreen clipped by board edge
-    Rule: board setup constraints silk; warning
-    @(100.0000 mm, 100.0000 mm): Circle on Edge.Cuts
-    @(111.5750 mm, 179.8000 mm): Segment of J4 on F.Silkscreen
-[silk_edge_clearance]: Silkscreen clipped by board edge
-    Rule: board setup constraints silk; warning
-    @(100.0000 mm, 100.0000 mm): Circle on Edge.Cuts
-    @(128.4250 mm, 183.1100 mm): Segment of J4 on F.Silkscreen
+** Found 25 DRC violations **
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(98.0000 mm, 154.5000 mm): Footprint F1
+    @(103.8000 mm, 162.0000 mm): Footprint J3
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(106.2000 mm, 153.0000 mm): Footprint D3
+    @(123.8000 mm, 162.0000 mm): Footprint J4
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(106.2000 mm, 153.0000 mm): Footprint D3
+    @(103.8000 mm, 162.0000 mm): Footprint J3
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; warning
     @(100.0000 mm, 100.0000 mm): Circle on Edge.Cuts
@@ -23,14 +23,86 @@
     Rule: board setup constraints silk; warning
     @(100.0000 mm, 100.0000 mm): Circle on Edge.Cuts
     @(25.9400 mm, 64.1900 mm): Rectangle of J5 on F.Silkscreen
-[silk_edge_clearance]: Silkscreen clipped by board edge
-    Rule: board setup constraints silk; warning
-    @(100.0000 mm, 100.0000 mm): Circle on Edge.Cuts
-    @(91.5750 mm, 173.6900 mm): Segment of J3 on F.Silkscreen
-[silk_edge_clearance]: Silkscreen clipped by board edge
-    Rule: board setup constraints silk; warning
-    @(100.0000 mm, 100.0000 mm): Circle on Edge.Cuts
-    @(108.4250 mm, 183.1100 mm): Segment of J3 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(82.0000 mm, 162.0000 mm): PCB text '24V GND A B' on F.Silkscreen
+    @(85.6200 mm, 162.0000 mm): PTH pad 4 [NTC] of U1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(82.0000 mm, 162.0000 mm): PCB text '24V GND A B' on F.Silkscreen
+    @(86.4550 mm, 162.0000 mm): Pad 4 [NTC] of U1 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(103.8000 mm, 163.0000 mm): Segment of J3 on F.Silkscreen
+    @(103.8000 mm, 162.0000 mm): PTH pad 1 [VBUS24] of J3
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(103.8000 mm, 164.6000 mm): Segment of J3 on F.Silkscreen
+    @(103.8000 mm, 162.0000 mm): PTH pad 1 [VBUS24] of J3
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(104.6000 mm, 163.6000 mm): Segment of J3 on F.Silkscreen
+    @(103.8000 mm, 162.0000 mm): PTH pad 1 [VBUS24] of J3
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(110.0000 mm, 162.0000 mm): PCB text '24V GND A B' on F.Silkscreen
+    @(111.2000 mm, 162.0000 mm): PTH pad 4 [RSB] of J4
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(106.8000 mm, 169.5000 mm): Rectangle of J3 on F.Silkscreen
+    @(91.2000 mm, 162.0000 mm): PTH pad 4 [RSB] of J3
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(106.8000 mm, 169.5000 mm): Rectangle of J3 on F.Silkscreen
+    @(99.6000 mm, 162.0000 mm): PTH pad 2 [GND] of J3
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(106.8000 mm, 169.5000 mm): Rectangle of J3 on F.Silkscreen
+    @(95.4000 mm, 162.0000 mm): PTH pad 3 [RSA] of J3
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(106.8000 mm, 169.5000 mm): Rectangle of J3 on F.Silkscreen
+    @(103.8000 mm, 162.0000 mm): PTH pad 1 [VBUS24] of J3
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(88.0000 mm, 160.0000 mm): PCB text 'CHAIN' on F.Silkscreen
+    @(86.4550 mm, 159.4600 mm): Pad 5 [SDA] of U1 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(88.0000 mm, 160.0000 mm): PCB text 'CHAIN' on F.Silkscreen
+    @(85.6200 mm, 159.4600 mm): PTH pad 5 [SDA] of U1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(116.0000 mm, 160.0000 mm): PCB text 'CHAIN' on F.Silkscreen
+    @(115.4000 mm, 162.0000 mm): PTH pad 3 [RSA] of J4
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(123.8000 mm, 163.0000 mm): Segment of J4 on F.Silkscreen
+    @(123.8000 mm, 162.0000 mm): PTH pad 1 [VBUS24] of J4
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(123.8000 mm, 164.6000 mm): Segment of J4 on F.Silkscreen
+    @(123.8000 mm, 162.0000 mm): PTH pad 1 [VBUS24] of J4
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(124.6000 mm, 163.6000 mm): Segment of J4 on F.Silkscreen
+    @(123.8000 mm, 162.0000 mm): PTH pad 1 [VBUS24] of J4
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(126.8000 mm, 169.5000 mm): Rectangle of J4 on F.Silkscreen
+    @(123.8000 mm, 162.0000 mm): PTH pad 1 [VBUS24] of J4
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(126.8000 mm, 169.5000 mm): Rectangle of J4 on F.Silkscreen
+    @(119.6000 mm, 162.0000 mm): PTH pad 2 [GND] of J4
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(126.8000 mm, 169.5000 mm): Rectangle of J4 on F.Silkscreen
+    @(115.4000 mm, 162.0000 mm): PTH pad 3 [RSA] of J4
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(126.8000 mm, 169.5000 mm): Rectangle of J4 on F.Silkscreen
+    @(111.2000 mm, 162.0000 mm): PTH pad 4 [RSB] of J4
 
 ** Found 0 unconnected pads **
 

@@ -26,7 +26,7 @@ FP = {  # key -> (library, footprint)
     "SOIC28": ("Package_SO", "SOIC-28W_7.5x17.9mm_P1.27mm"), "L": ("Inductor_SMD", "L_Bourns_SRR1260"),
     "SMA": ("Diode_SMD", "D_SMA"), "SMB": ("Diode_SMD", "D_SMB"), "SOD123": ("Diode_SMD", "D_SOD-123"),
     "FUSE": ("Fuse", "Fuse_1812_4532Metric"), "R78": ("Converter_DCDC", "Converter_DCDC_RECOM_R-78E-0.5_THT"),
-    "MC4": ("Connector_Phoenix_MC", "PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal"),
+    "MC4": ("Kairo", "Mini-Fit_Jr_4P_1x04_P4.20mm_Horizontal"),
     "PH16": ("Connector_JST", "JST_PH_B16B-PH-K_1x16_P2.00mm_Vertical"),
     "PS16": ("Connector_PinSocket_2.00mm", "PinSocket_1x16_P2.00mm_Vertical"),
     "PH2": ("Connector_JST", "JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"),
@@ -102,8 +102,8 @@ add("U1", "XIAO", "XIAO ESP32-S3", -22, -62, 270,
     {1: "PWMA", 2: "PWMB", 4: "NTC", 5: "SDA", 6: "SCL", 7: "TX", 8: "RX", 9: "DE", 11: "STAT",
      12: "3V3", 13: "GND", 14: "VUSB"})
 chain = {1: "VBUS24", 2: "GND", 3: "RSA", 4: "RSB"}
-add("J3", "MC4", "MC 1,5/4-G-3,81 chain", -5.715, -75, 0, chain)
-add("J4", "MC4", "MC 1,5/4-G-3,81 chain", 14.285, -75, 0, chain)
+add("J3", "MC4", "Mini-Fit Jr 4P chain", 3.8, -69.2, 180, chain)
+add("J4", "MC4", "Mini-Fit Jr 4P chain", 23.8, -69.2, 180, chain)
 add("F1", "FUSE", "PTC 2A 33V", -2, -54.5, 0, {1: "VBUS24", 2: "V24"})
 add("D3", "SMB", "SMBJ26A", 6.2, -53, 0, {1: "V24", 2: "GND"})
 add("C20", "CP", "100u 35V", 16.5, -49.5, 0, {1: "V24", 2: "GND"})
@@ -123,5 +123,4 @@ add("LED1", "LED", "green", -42, -38, 0, {1: "GND", 2: "STATK"})
 add("R23", "R", "1k", -42, -41.5, 0, {1: "STAT", 2: "STATK"})
 
 # Wide pre-placed tracks for the chain pass-through: (net, layer, width, points)
-PRE = [("VBUS24", "F", 2.0, [(-5.715, -66), (-5.715, -60), (14.285, -60), (14.285, -66)]),
-       ("GND", "B", 2.0, [(-1.905, -66), (-1.905, -57), (18.095, -57), (18.095, -66)])]
+PRE = [("VBUS24", "F", 2.0, [(3.8, -69.2), (3.8, -72), (23.8, -72), (23.8, -69.2)])]

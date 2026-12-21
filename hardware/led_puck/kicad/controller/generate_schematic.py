@@ -29,6 +29,7 @@ SYM = {
     "SOD123": ("Diode", "1N4001"), "FUSE": ("Device", "Fuse"),
     "R78": ("Converter_DCDC", "R-78E5.0-0.5"),
     "MC4": ("Connector_Generic", "Conn_01x04"),
+    "PS16": ("Connector_Generic", "Conn_01x16"),
     "PH16": ("Connector_Generic", "Conn_01x16"),
     "PH2": ("Connector_Generic", "Conn_01x02"),
     "LED": ("Device", "LED"),

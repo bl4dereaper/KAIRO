@@ -214,6 +214,7 @@ function ctlParts(root) {
       addCylY(root, 0.0028, 0.012, 0xb9c2cc, gx, 0.005, gz, 20);
     }
   }).catch(e => console.warn('holes.json failed', e));
+
 }
 
 function ledParts(root) {
@@ -245,6 +246,7 @@ async function loadJSON(f) { return await (await fetch(f)).json(); }
 function onReady() {
   document.getElementById('hud').innerHTML =
     '<b>Kairo Puck</b> <span>— LED board on controller</span><br>' +
+    'LED board · controller · XIAO ESP32-S3 with USB-C · 2 x Mini-Fit Jr chain<br>' +
     'drag: orbit · wheel: zoom · right-drag: pan · double-click: reset';
 }
 

@@ -409,7 +409,7 @@ def main():
         return copper, vias, failed
 
     first, best = set(), None
-    for npass in range(1, 7):
+    for npass in range(1, 5):
         copper, vias, failed = attempt(first)
         print("pass %d: tracks %d, vias %d, unrouted %d %s"
               % (npass, len(copper), len(vias), len(failed), ["%s->%s" % f for f in failed]))
@@ -491,9 +491,9 @@ def main():
 
     text("KAIRO PUCK CONTROLLER KPC-01", 0, 72, 1.5)
     text("J1 ANODES (BACK)", 60, 21); text("J2 CATHODES (BACK)", -60, 21)
-    for jx in (-5.715, 14.285):          # chain connector pin names, above each pin
-        for k, name in enumerate(("24V", "GND", "A", "B")):
-            text(name, jx + 3.81 * k, -62.3, 0.8)
+    for jx in (-8.0, 20.0):              # chain connector label, inboard of the pads
+        text("CHAIN", jx - 4, -60, 1.0)
+        text("24V GND A B", jx - 10, -62, 0.8)
     text("XIAO", -36, -57, 1.0); text("USB", -22, -75, 1.0)
     text("DRIVER A", 28, 49); text("DRIVER B", 44, -27)
     pcbnew.SaveBoard(OUT, b)

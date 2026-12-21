@@ -8,7 +8,7 @@ Default rig is 2 pucks, up to 6 on one chain.
 | Part | State |
 |---|---|
 | LED board `pcb/led_board/` | Laid out. KiCad DRC clean. Not ordered, see "Before ordering". |
-| Controller board `pcb/controller/` | Laid out. KiCad DRC clean. Not ordered, not bench-tested, see "Controller board". |
+| Controller board `pcb/controller/` | Electrically routed: 0 unconnected items and 0 dangling tracks; 16 band mappings checked. J3/J4 moved to y=-69.2 to clear the three connector courtyard overlaps; regeneration running, fab export pending the clean DRC. Not ordered or bench-tested. |
 | Firmware `firmware/kairo_puck/` | Written. Compiles, protocol logic tested on the PC. Never run on hardware. |
 | Enclosure | Not started. |
 
@@ -63,8 +63,9 @@ DRC, plots gerbers, drill, placement file and `led_board.svg`).
   - A: 365, 395, 450, 500, 560, 615, 660, 940 nm
   - B: 385, 420, 470, 530, 590, 630, 730, 850 nm
   - One A band and one B band can be lit together. Two bands of the same group cannot.
-- 24 V in and RS-485 on two paralleled 4-pin 3.81 mm chain connectors
-  (24V, GND, A, B), solder jumper JP1 for the 120 ohm terminator.
+- 24 V in and RS-485 on two paralleled 4-pin 4.20 mm Mini-Fit Jr single-row
+  chain connectors (24V, GND, A, B), solder jumper JP1 for the 120 ohm
+  terminator.
 - Snap-together: J1/J2 are 2.0 mm 16-pin sockets (`PinSocket_1x16_P2.00mm
   _Vertical`) on the front, in the exact same x/y and rotation as the LED
   board's pin headers, so the puck assembly drops the LED board straight
@@ -112,8 +113,9 @@ Open before ordering the controller:
    high current.
 5. Supply must be a regulated 24 V. The 5 V converter is rated to 28 V and
    the surge diode only clamps at about 42 V.
-6. With 6 pucks, all the 24 V current passes through the first puck's chain
-   connectors and a 2 mm track. Not checked above about 3 A.
+6. With 6 pucks, all the 24 V current passes through the chain
+   connectors and the 2 mm pass-through track. Six pucks draw about 4 A;
+   check the connector and track rating before ordering.
 7. `bom.csv` has rough distributor notes (value, footprint, part number / stock
    note), not verified against live stock or pricing.
 

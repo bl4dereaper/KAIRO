@@ -297,3 +297,11 @@ sc.render.resolution_y = 1200
 sc.render.filepath = 'render/mating_closeup.png'
 bpy.ops.render.render(write_still=True)
 print('mating closeup rendered')
+# ---------- connector edge: USB-C (XIAO) and the two Mini-Fit Jr chain headers ----------
+look(cam, (0.012, -0.215, 0.020), (0.010, -0.060, 0.007))
+cam_data.lens = 55
+sc.render.resolution_x = 1600
+sc.render.resolution_y = 1200
+sc.render.filepath = 'render/connectors_closeup.png'
+bpy.ops.render.render(write_still=True)
+print('connectors closeup rendered')

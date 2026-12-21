@@ -1,6 +1,6 @@
 #!/bin/bash
 # Kairo Puck controller board: generate -> fill zones -> KiCad DRC -> fab files.
-set -uo pipefail
+set -euo pipefail
 cd "$(dirname "$0")"
 KICAD="/Applications/KiCad.kicad/KiCad.app/Contents"
 CLI="$KICAD/MacOS/kicad-cli"
@@ -12,6 +12,8 @@ rm -f "$BOARD"      # a crashed generator must not leave the old board to be che
 [ -f "$BOARD" ] || { echo "GENERATOR FAILED: no board written"; exit 1; }
 "$CLI" pcb drc --refill-zones --save-board --severity-all --format report -o drc_report.txt "$BOARD" >/dev/null
 grep -E "^\*\* Found" drc_report.txt
+"$CLI" pcb drc --severity-all --format json -o drc_report.json "$BOARD" >/dev/null
+"$PY" check_drc.py drc_report.json
 "$PY" check_netlist.py 2>/dev/null | grep -E "MISMATCH|netlist trace"
 
 rm -rf gerbers && mkdir gerbers
