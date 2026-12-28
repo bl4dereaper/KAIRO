@@ -53,17 +53,9 @@ CAMERA_BACKENDS = [
 class Ui(QtWidgets.QMainWindow):
     led_control = LEDMock()
     camera_control = None
-    intro_text = ('Welcome to Kairo\n\n'
-                 'Kairo is a low-cost, end-to-end multispectral imaging '
-                 'system designed and built by Shrieve Industries, based on '
-                 'MISHA (the "Multispectral Imaging System for Historical '
-                 'Artifacts"), developed by RIT\'s Imaging Science and '
-                 'Museum Studies Programs for small format historical '
-                 'documents, sheet, and leaf collections that have '
-                 'overwritten text, faded ink, or other un-readable or '
-                 'unknown content.\n'
-                 'For more information about MISHA, contact David Messinger '
-                 'and Juilee Decker at RIT: https://chipr2022.wordpress.com/\n')
+    # The long project description lives in the About dialog now; the start
+    # page only shows the hero title plus what the app detected / warns about.
+    intro_text = 'Welcome to Kairo'
     metadata = {}
     noiseImg = None
     led_op = None
@@ -119,7 +111,7 @@ class Ui(QtWidgets.QMainWindow):
             self._set_led_status("Test mode", "warn")
             init_text += ('LED puck not detected — CAMERA TEST MODE: capture can '
                           'run without the LEDs (no per-band LED switching; frames '
-                          'are taken under continuous/ambient light).\n')
+                          'are taken under continuous/ambient light).')
 
         self._set_starting_info(init_text)
 
@@ -233,20 +225,37 @@ class Ui(QtWidgets.QMainWindow):
         self.focusAssist = sw
 
     def _set_starting_info(self, text):
-        """Render the start-page intro as styled HTML: KAIRO hero title,
-        a micro-label, and the body text (first 'Welcome' line dropped)."""
+        """Render the start-page body: KAIRO hero title, a micro-label, and
+        the device status / warnings as styled HTML.
+
+        The full project description now lives in the About dialog, so the
+        start page only carries what the app detected: camera + LED status
+        lines in light grey, detail (skipped driver) lines dimmed, and any
+        warning line (not detected / failed / mock / test mode) in amber.
+        """
         import html as _html
         lines = [l for l in (text or "").strip().split("\n")
                  if l.strip() and not l.strip().lower().startswith("welcome to")]
-        body = "<br>".join(_html.escape(l).replace("  ", "&nbsp;&nbsp;")
-                           for l in lines)
+        warn_words = ("not detected", "failed", "mock", "test mode",
+                      "no cameras", "error", "initialization")
+        parts = []
+        for l in lines:
+            esc = _html.escape(l).replace("  ", "&nbsp;&nbsp;")
+            low = l.lower()
+            if l.strip().startswith("·"):
+                parts.append('<span style="color:#6e6e73;">%s</span>' % esc)
+            elif any(w in low for w in warn_words):
+                parts.append('<span style="color:#ff9f0a;">%s</span>' % esc)
+            else:
+                parts.append(esc)
+        body = "<br>".join(parts)
         self.startingInfo.setHtml(
             '<div style="font-size:26px; font-weight:700; color:#f5f5f7;'
             ' letter-spacing:3px;">KAIRO</div>'
             '<div style="font-size:10px; color:#6e6e73; letter-spacing:2px;'
             ' margin:6px 0 22px 0;">MULTISPECTRAL CAPTURE &nbsp;&middot;&nbsp; '
             'BY SHRIEVE INDUSTRIES</div>'
-            '<div style="font-size:13px; line-height:1.65; color:#c7c7cc;">'
+            '<div style="font-size:13px; line-height:1.9; color:#c7c7cc;">'
             + body + "</div>"
         )
 
@@ -324,7 +333,7 @@ class Ui(QtWidgets.QMainWindow):
         """
         Adds the macOS menu bar: the first menu merges into the system
         app menu on macOS (About + Quit); the Edit menu gets the standard
-        editing actions; Help links to the MISHA project page.
+        editing actions; Help links to the Shrieve Industries site.
         """
         from PyQt5.QtWidgets import QAction
         from PyQt5.QtGui import QDesktopServices, QKeySequence
@@ -358,9 +367,9 @@ class Ui(QtWidgets.QMainWindow):
 
         # Help menu
         help_menu = menubar.addMenu("Help")
-        help_menu.addAction("MISHA Project Website").triggered.connect(
+        help_menu.addAction("Shrieve Industries Website").triggered.connect(
             lambda: QDesktopServices.openUrl(
-                QUrl("https://chipr2022.wordpress.com")))
+                QUrl("https://shrieveindustries.com")))
         help_menu.addAction("About Kairo").triggered.connect(
             self.showAboutKairo)
 
@@ -418,6 +427,17 @@ class Ui(QtWidgets.QMainWindow):
         QtWidgets.QMessageBox.about(
             self, "About Kairo",
             '<h3>Kairo</h3>'
+            '<p>A low-cost, end-to-end multispectral imaging system '
+            'designed and built by <b>Shrieve Industries</b>, based on '
+            '<b>MISHA</b> (the "Multispectral Imaging System for Historical '
+            'Artifacts"), developed by RIT\'s Imaging Science and Museum '
+            'Studies Programs for small format historical documents, sheet, '
+            'and leaf collections that have overwritten text, faded ink, '
+            'or other un-readable or unknown content.</p>'
+            '<p>For more information about MISHA, contact David Messinger '
+            'and Juilee Decker at RIT: '
+            '<a href="https://chipr2022.wordpress.com">'
+            'chipr2022.wordpress.com</a></p>'
             '<p>Designed and built by <b>Shrieve Industries</b> — a '
             'cross-platform (macOS / Linux / Windows) release of MISHA '
             'Image Capture.</p>'

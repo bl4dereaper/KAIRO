@@ -16,6 +16,8 @@
   }
   #hud b { color: #fff; font-weight: 600; }
   #hud span { color: #9aa4ad; }
+  #hud label { pointer-events: auto; cursor: pointer; color: #cfd6dd; }
+  #hud input { vertical-align: -2px; margin: 0 4px 0 0; }
   #err {
     position: fixed; inset: 0; display: none; place-items: center;
     color: #ff8a8a; font: 14px/1.5 -apple-system, sans-serif; text-align: center;
@@ -34,6 +36,7 @@
 <body>
 <div id="app"></div>
 <div id="hud"><b>Kairo Puck</b> <span>— LED board on controller</span><br>
+<label><input type="checkbox" id="showLed" checked> show LED board</label><br>
 drag: orbit &nbsp;·&nbsp; wheel: zoom &nbsp;·&nbsp; right-drag: pan &nbsp;·&nbsp; double-click: reset view</div>
 <div id="err"></div>
 
@@ -103,7 +106,7 @@ controls.enableDamping = true;
 controls.dampingFactor = 0.08;
 controls.minDistance = 0.06;
 controls.maxDistance = 0.7;
-controls.maxPolarAngle = Math.PI * 0.495;
+controls.maxPolarAngle = Math.PI * 0.92;
 controls.target.set(0, 0.006, 0);
 
 scene.add(new THREE.HemisphereLight(0xbfd4ff, 0x20242a, 0.9));
@@ -246,6 +249,7 @@ async function loadJSON(f) { return await (await fetch(f)).json(); }
 function onReady() {
   document.getElementById('hud').innerHTML =
     '<b>Kairo Puck</b> <span>— LED board on controller</span><br>' +
+    '<label><input type="checkbox" id="showLed" checked> show LED board</label><br>' +
     'LED board · controller · XIAO ESP32-S3 with USB-C · 2 x Mini-Fit Jr chain<br>' +
     'drag: orbit · wheel: zoom · right-drag: pan · double-click: reset';
 }
@@ -253,7 +257,16 @@ function onReady() {
 Promise.all([
   buildBoard('ctl.glb', 0, ctlParts, 'ctl'),
   buildBoard('led.glb', LED_BOT_W, ledParts, 'led'),
-]).then(onReady).catch(e => showErr('Failed to load boards: ' + e));
+]).then(() => {
+  onReady();
+  const cb = document.getElementById('showLed');
+  const setLed = v => {
+    const g = (window.__groups || []).find(x => x.name === 'led');
+    if (g) g.grp.visible = v;
+  };
+  cb.addEventListener('change', () => setLed(cb.checked));
+  if (new URLSearchParams(location.search).get('led') === '0') { cb.checked = false; setLed(false); }
+}).catch(e => showErr('Failed to load boards: ' + e));
 
 addEventListener('resize', () => {
   camera.aspect = innerWidth / innerHeight;

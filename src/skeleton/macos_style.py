@@ -570,6 +570,54 @@ def build_app_icon() -> QIcon:
     return QIcon(build_app_pixmap())
 
 
+def set_macos_dock_icon():
+    """Set the Dock icon on macOS to the Kairo mark.
+
+    Qt's setWindowIcon only touches the window; the Dock keeps the generic
+    Python rocket unless NSApplication's applicationIconImage is set. We
+    call that through the Objective-C runtime with ctypes, so no extra
+    dependency is needed. On other platforms this is a no-op.
+    """
+    import sys, os, tempfile
+    if sys.platform != "darwin":
+        return
+    try:
+        import ctypes, ctypes.util
+        pix = build_app_pixmap(512)
+        path = os.path.join(tempfile.gettempdir(), "kairo_dock_icon.png")
+        if not pix.save(path, "PNG"):
+            return
+        objc = ctypes.cdll.LoadLibrary(ctypes.util.find_library("objc"))
+
+        objc.objc_getClass.restype = ctypes.c_void_p
+        objc.objc_getClass.argtypes = [ctypes.c_char_p]
+        objc.sel_registerName.restype = ctypes.c_void_p
+        objc.sel_registerName.argtypes = [ctypes.c_char_p]
+
+        def cls(name):
+            return ctypes.c_void_p(objc.objc_getClass(name))
+
+        def sel(name):
+            return ctypes.c_void_p(objc.sel_registerName(name))
+
+        def send(obj, selname, *args, restype=ctypes.c_void_p):
+            types = [ctypes.c_void_p, ctypes.c_void_p]
+            for a in args:
+                types.append(ctypes.c_void_p if isinstance(a, int) else type(a))
+            fn = ctypes.CFUNCTYPE(restype, *types)(("objc_msgSend", objc))
+            return fn(obj, selname, *args)
+
+        shared = send(cls(b"NSApplication"), sel(b"sharedApplication"))
+        ns_path = send(cls(b"NSString"), sel(b"stringWithUTF8String:"),
+                       ctypes.c_char_p(path.encode()))
+        img = send(send(cls(b"NSImage"), sel(b"alloc")),
+                   sel(b"initWithContentsOfFile:"), ns_path)
+        if img:
+            send(shared, sel(b"setApplicationIconImage:"), img)
+    except Exception:
+        pass  # cosmetic only: never let the icon break launch
+
+
 class KairoSplash(QtWidgets.QWidget):
     """
     Launch splash in the Kairo design language — a Photoshop-style launch
@@ -728,6 +776,8 @@ def apply(app, window=None):
     app.setFont(font)
 
     app.setStyleSheet(build_stylesheet())
+
+    set_macos_dock_icon()
 
     if window is not None:
         window.setWindowIcon(build_app_icon())
