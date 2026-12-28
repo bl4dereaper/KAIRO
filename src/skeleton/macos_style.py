@@ -781,4 +781,4 @@ def apply(app, window=None):
 
     if window is not None:
         window.setWindowIcon(build_app_icon())
-        window.setWindowTitle("Kairo")
+        window.setWindowTitle("Kairo Multi Spectral Imaging")
