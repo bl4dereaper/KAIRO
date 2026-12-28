@@ -1,20 +1,8 @@
 ** Drc report for KairoPuckCtl.kicad_pcb **
-** Created on 2026-12-21T13:41:30 **
+** Created on 2026-12-28T09:28:20 **
 ** Report includes: Errors, Warnings, Exclusions **
 
-** Found 25 DRC violations **
-[courtyards_overlap]: Courtyards overlap
-    Rule: board setup constraints courtyard; error
-    @(98.0000 mm, 154.5000 mm): Footprint F1
-    @(103.8000 mm, 162.0000 mm): Footprint J3
-[courtyards_overlap]: Courtyards overlap
-    Rule: board setup constraints courtyard; error
-    @(106.2000 mm, 153.0000 mm): Footprint D3
-    @(123.8000 mm, 162.0000 mm): Footprint J4
-[courtyards_overlap]: Courtyards overlap
-    Rule: board setup constraints courtyard; error
-    @(106.2000 mm, 153.0000 mm): Footprint D3
-    @(103.8000 mm, 162.0000 mm): Footprint J3
+** Found 22 DRC violations **
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; warning
     @(100.0000 mm, 100.0000 mm): Circle on Edge.Cuts

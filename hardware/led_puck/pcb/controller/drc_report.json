@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-21T13:41:31",
+    "date": "2026-12-28T09:28:21",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -34,75 +34,6 @@
     "source": "KairoPuckCtl.kicad_pcb",
     "unconnected_items": [],
     "violations": [
-        {
-            "description": "Courtyards overlap",
-            "items": [
-                {
-                    "description": "Footprint F1",
-                    "pos": {
-                        "x": 98.0,
-                        "y": 154.5
-                    },
-                    "uuid": "548071f7-46ac-4a31-8e49-2a4af4ea2f26"
-                },
-                {
-                    "description": "Footprint J3",
-                    "pos": {
-                        "x": 103.8,
-                        "y": 162.0
-                    },
-                    "uuid": "cd3472c0-af48-44b8-b15d-6c7f70b7fa8e"
-                }
-            ],
-            "severity": "error",
-            "type": "courtyards_overlap"
-        },
-        {
-            "description": "Courtyards overlap",
-            "items": [
-                {
-                    "description": "Footprint D3",
-                    "pos": {
-                        "x": 106.2,
-                        "y": 153.0
-                    },
-                    "uuid": "5c8a489a-7e4b-4532-8b4d-d1e67d7719a2"
-                },
-                {
-                    "description": "Footprint J4",
-                    "pos": {
-                        "x": 123.8,
-                        "y": 162.0
-                    },
-                    "uuid": "c06a1b44-73c4-4034-b09a-3b808fc02332"
-                }
-            ],
-            "severity": "error",
-            "type": "courtyards_overlap"
-        },
-        {
-            "description": "Courtyards overlap",
-            "items": [
-                {
-                    "description": "Footprint D3",
-                    "pos": {
-                        "x": 106.2,
-                        "y": 153.0
-                    },
-                    "uuid": "5c8a489a-7e4b-4532-8b4d-d1e67d7719a2"
-                },
-                {
-                    "description": "Footprint J3",
-                    "pos": {
-                        "x": 103.8,
-                        "y": 162.0
-                    },
-                    "uuid": "cd3472c0-af48-44b8-b15d-6c7f70b7fa8e"
-                }
-            ],
-            "severity": "error",
-            "type": "courtyards_overlap"
-        },
         {
             "description": "Silkscreen clipped by board edge",
             "items": [
