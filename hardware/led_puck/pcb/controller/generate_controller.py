@@ -496,6 +496,8 @@ def main():
         text("24V GND A B", jx - 10, -62, 0.8)
     text("XIAO", -36, -57, 1.0); text("USB", -22, -75, 1.0)
     text("DRIVER A", 28, 49); text("DRIVER B", 44, -27)
+    b.GetTitleBlock().SetRevision("A")
+    b.GetTitleBlock().SetCompany("Shrieve Industries")
     pcbnew.SaveBoard(OUT, b)
     pro = {"board": {"design_settings": {"rules": {
         "min_clearance": RULE_CLR, "min_copper_edge_clearance": 0.5, "min_hole_clearance": 0.25,

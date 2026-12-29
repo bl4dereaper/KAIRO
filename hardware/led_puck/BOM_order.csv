@@ -17,8 +17,8 @@ Controller,1,100u 35V,CP_Elec_8x10,C20,
 Controller,1,10k 1%,R_0603_1608Metric,R22,
 Controller,1,10u 16V,C_1206_3216Metric,C22,
 Controller,1,120R,R_1206_3216Metric,R21,
-Controller,1,B16B-PH-K anodes,JST_PH_B16B-PH-K_1x16_P2.00mm_Vertical,J1,JST PH 2.0mm connector - order from JST/Digikey
-Controller,1,B16B-PH-K cathodes,JST_PH_B16B-PH-K_1x16_P2.00mm_Vertical,J2,JST PH 2.0mm connector - order from JST/Digikey
+Controller,1,"2.0mm 16P socket, anodes",PinSocket_1x16_P2.00mm_Vertical,J1,"2.0mm pitch 16-pin vertical socket (KiCad library nominal) - pick a real part for the standoff height"
+Controller,1,"2.0mm 16P socket, cathodes",PinSocket_1x16_P2.00mm_Vertical,J2,"2.0mm pitch 16-pin vertical socket (KiCad library nominal) - pick a real part for the standoff height"
 Controller,1,B2B-PH-K NTC 10k,JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,J5,JST PH 2.0mm connector - order from JST/Digikey
 Controller,1,B5819W,D_SOD-123,D4,
 Controller,1,MCP23017-E/SO,SOIC-28W_7.5x17.9mm_P1.27mm,U2,
@@ -45,4 +45,4 @@ LED board,2,660 nm SST-10-DR,,D25 D26,SPECIALTY emitter - order from LED vendor/
 LED board,2,730 nm SST-10-FR,,D27 D28,SPECIALTY emitter - order from LED vendor/distributor (not Digi-Key stock)
 LED board,2,850 nm SST-10-IR,,D29 D30,SPECIALTY emitter - order from LED vendor/distributor (not Digi-Key stock)
 LED board,2,940 nm SST-10-IR,,D31 D32,SPECIALTY emitter - order from LED vendor/distributor (not Digi-Key stock)
-LED board,2,B16B-PH-SM4-TB,JST_PH_B16B-PH-SM4-TB_1x16-1MP_P2.00mm_Vertical,J1 J2,JST PH 2.0mm SMD 16-pin - order from JST/Digikey
+LED board,2,2.0mm 16P pin header,PinHeader_1x16_P2.00mm_Vertical,J1 J2,"2.0mm pitch 16-pin vertical pin header (KiCad library nominal) - pin length to match the stack"

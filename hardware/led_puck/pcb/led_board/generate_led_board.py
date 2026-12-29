@@ -43,8 +43,11 @@ CX, CY = 100.0, 100.0     # board centre in KiCad page coordinates
 # XP: Cree XP-E2 (thermal 1.3, electrodes 1.15-1.65) and Nichia NCSx219B
 # (thermal 1.3, electrodes 1.05-1.55).  An XP part on the SST lands would leave
 # only 0.2 mm between its thermal pad and both electrode lands.
-PATTERN = {"SST": (0.85, 1.70, 1.0), "XP": (1.05, 1.70, 1.3)}
-LAND_L = 3.3                  # land length (y)
+PATTERN = {"SST": (0.87, 1.37, 1.0), "XP": (1.05, 1.70, 1.3)}
+# Land length (y) per pattern.  SST-10 follows Luminus's recommended solder pad
+# (electrode 0.50 x 1.70, thermal 1.00 x 1.70, 0.37 gap); XP keeps the longer
+# 3.3 mm land used so far.
+LAND_L = {"SST": 1.70, "XP": 3.3}
 
 # band -> (emitter, land pattern).  See ../../README.md for the choices.
 EMITTER = {365: ("SST-10-UV", "SST"), 385: ("SST-10-UV", "SST"), 395: ("SST-10-UV", "SST"),
@@ -59,6 +62,10 @@ def land(band):
     """(electrode x0, x1, track end x, thermal width) for a band."""
     x0, x1, th = PATTERN[EMITTER[band][1]]
     return x0, x1, (x0 + x1) / 2, th
+
+
+def land_len(band):
+    return LAND_L[EMITTER[band][1]]
 
 
 # Board-to-board connectors: 2.0 mm 16-pin headers (pins drop through this
@@ -269,7 +276,7 @@ def main():
         fp.Reference().SetVisible(False)
         fp.Value().SetVisible(False)
         b.Add(fp)
-        h = LAND_L / 2
+        h = land_len(d["band"]) / 2
         smd(fp, "A", x - ex1, y - h, x - ex0, y + h, full, d["an"])
         smd(fp, "K", x + ex0, y - h, x + ex1, y + h, full, d["ka"])
         smd(fp, "T", x - th / 2, y - h, x + th / 2, y + h, full)
@@ -333,6 +340,8 @@ def main():
 
     text("KAIRO PUCK LED KPL-01", -21, 70.5, 1.2)
     text("J1 ANODES  J2 CATHODES", 22, 70.5, 1.1)
+    b.GetTitleBlock().SetRevision("A")
+    b.GetTitleBlock().SetCompany("Shrieve Industries")
     pcbnew.SaveBoard(OUT, b)
     write_project()
     longest = max(sum(math.hypot(q[0] - r[0], q[1] - r[1]) for q, r in zip(p, p[1:]))

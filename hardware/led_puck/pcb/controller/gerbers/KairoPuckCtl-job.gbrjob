@@ -5,13 +5,13 @@
       "Application": "Pcbnew",
       "Version": "10.0.7"
     },
-    "CreationDate": "2026-12-29T13:13:47-05:00"
+    "CreationDate": "2026-12-29T15:08:53-05:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "KairoPuckCtl",
       "GUID": "4b616972-6f50-4756-936b-43746c2e6b69",
-      "Revision": "rev?"
+      "Revision": "A"
     },
     "Size": {
       "X": 164.1,

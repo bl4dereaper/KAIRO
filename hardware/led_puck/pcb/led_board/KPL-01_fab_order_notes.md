@@ -8,7 +8,7 @@ the fab's own data entry form - use it to fill that in.
 
 | Item | Value |
 |---|---|
-| Board | KairoPuckLed (KPL-01), Rev "rev?" (unset in the .gbrjob) |
+| Board | KairoPuckLed (KPL-01), Rev A (set in the .gbrjob and board title block) |
 | Shape | Disc dia 164.0 mm (Edge.Cuts circle, centre 100,100 mm in the file) |
 | Layers | 1 copper (top) |
 | Substrate | Aluminium-core MCPCB, total thickness 1.6 mm |
@@ -67,12 +67,9 @@ F_Paste, F_Silkscreen, Edge.Cuts and the drill file are to be used.
    match the emitter shape: LEDiL lists S / SS for 3535 with dome (and 7575
    flat), M for 3535 with dome, W2 for 3535 flat. 32 lenses per board.
    Holder is 21.57 mm square on a 22 mm pitch -> 0.43 mm between holders.
-5. SST-10 land is larger than Luminus's recommended pad (board: electrode
-   0.85 x 3.30, thermal 1.00 x 3.30; datasheet recommendation as read from
-   the pad drawing: electrode about 0.50 x 1.70, thermal 1.00 x 1.70, gap
-   0.37). Inner gap is the same; the pads just extend further out. Check this
-   is acceptable before the board is made - a FAB note or a smaller land is
-   easy to do in generate_led_board.py.
+5. (done) SST-10 land shrunk to Luminus's recommended pad: electrode
+   0.50 x 1.70, thermal 1.00 x 1.70, gap 0.37 (electrode centres at +-1.12 mm).
+   XP land is unchanged (electrode 0.65 x 3.30, thermal 1.30 x 3.30).
 6. BOM_order.csv connector lines are stale: they list JST PH parts
    (B16B-PH-SM4-TB on the LED board, B16B-PH-K on the controller) but the
    boards now use a 2.0 mm pin header (PCB: PinHeader_1x16_P2.00mm_Vertical)
