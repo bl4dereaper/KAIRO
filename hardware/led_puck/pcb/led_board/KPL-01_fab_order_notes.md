@@ -1,8 +1,8 @@
 # KPL-01 (Kairo Puck LED board) - fab order notes
 
 Prepared from the files in `pcb/led_board/` (board, generator, DRC report,
-Gerbers exported 2026-12-17 10:43). Not a substitute for the fab's own data
-entry form - use it to fill that in.
+Gerbers re-exported 2026-12-21 11:20, top-side only). Not a substitute for
+the fab's own data entry form - use it to fill that in.
 
 ## Order specification
 
@@ -21,7 +21,7 @@ entry form - use it to fill that in.
 | Vias | None |
 | Stencil | Top side, F_Paste provided (pad-sized openings, no aperture reduction) |
 
-## Files in the package (gerbers/, zipped in kairo_puck_led_fab.zip, 11 files)
+## Files in the package (gerbers/, zipped in kairo_puck_led_fab.zip, 8 files)
 
 - KairoPuckLed-F_Cu.gtl - top copper: 32 LED land sets, thermal spreaders, all tracks
 - KairoPuckLed-F_Mask.gts - mask openings
@@ -31,25 +31,22 @@ entry form - use it to fill that in.
 - KairoPuckLed.drl - Excellon, mm: 32 x 0.800 plated, 64 x 2.200 NPTH, 6 x 3.200 NPTH
 - KairoPuckLed-pos.csv - placement (mm, front); D1..D32, J1, J2
 - KairoPuckLed-job.gbrjob - job file (see warning below)
-- KairoPuckLed-B_Cu.gbl / -B_Mask.gbs / -B_Silkscreen.gbo - see warning below
 
-## Warning: the .gbrjob describes a 2-layer FR4 board
+The bottom-side files (B_Cu / B_Mask / B_Silkscreen) were dropped from the
+export in the 21 Dec rebuild, so the zip is top-side only.
+
+## Warning: the .gbrjob still describes a 2-layer FR4 board
 
 Because the KiCad project carries both F.Cu and B.Cu layers (the through-hole
-headers force B.Cu to exist), the exported job file says:
+headers force B.Cu to exist), the exported job file still says:
 
   LayerNumber 2, BoardThickness 1.6, Finish None,
   dielectric "FR4" 1.51 mm between F.Cu and B.Cu
 
-and the package includes a bottom copper Gerber (KairoPuckLed-B_Cu.gbl),
-bottom mask and an empty bottom legend. The B_Cu Gerber contains nothing but
-the 32 through-hole pads of J1/J2 - no tracks, no planes.
-
 If the house quotes from the .gbrjob automatically it will quote 2-layer FR4.
 Enter the order as a single-sided aluminium MCPCB by hand, and either delete
-B_Cu / B_Mask / B_Silkscreen / the .gbrjob from the upload or state in the
-notes that only F_Cu, F_Mask, F_Paste, F_Silkscreen, Edge.Cuts and the drill
-file are to be used.
+the .gbrjob from the upload or state in the notes that only F_Cu, F_Mask,
+F_Paste, F_Silkscreen, Edge.Cuts and the drill file are to be used.
 
 ## Open questions before hitting submit
 
@@ -85,14 +82,13 @@ file are to be used.
    height.
 7. Stock and pricing of the specialty emitters (Nichia, Cree, Lumixtar) not
    checked.
-8. DRC report in the folder is dated 17 Dec 09:32, the Gerbers 10:43 - they
-   are not from the same run. Re-run pcb/led_board/build.sh once so DRC and
-   Gerbers come out of the same pass before uploading.
+8. (resolved 21 Dec) DRC report and Gerbers are now from the same 21 Dec
+   11:20 pass; DRC 0 violations / 0 unconnected / 0 footprint errors.
 
 ## Checks that already pass
 
 - KiCad DRC: 0 violations, 0 unconnected pads, 0 footprint errors
-  (report dated 2026-12-17, see item 8).
+  (report dated 2026-12-21 11:20, same run as the Gerbers).
 - Pin map: J1 pin 1..16 = A850 A940 A630 A660 A730 A560 A590 A615 A530 A500
   A470 A450 A420 A395 A385 A365; J2 pin 1..16 = K365 K385 K395 K420 K450
   K470 K500 K530 K615 K590 K560 K730 K660 K630 K940 K850. Identical on both
